@@ -25,8 +25,14 @@ window.addEventListener('beforeinstallprompt', (e) => {
     if (pwaBar && !isStandalone()) {
         pwaBar.hidden = false;
     }
-});
 
+    // শুরুতে বাটন লুকিয়ে রাখুন (যতক্ষণ না ব্রাউজার নিশ্চিত করে যে অ্যাপটি ইনস্টল করা সম্ভব)
+if (pwaBar) {
+    pwaBar.hidden = true;
+}
+
+    
+});
 
 
 if (installButton) {
