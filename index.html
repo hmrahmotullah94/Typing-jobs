@@ -2037,5 +2037,84 @@
 </script>
 
 <script src="./app.js" defer></script>
+
+<script>
+(() => {
+    const EDITORIAL_AUTO_MS = 10000; // ১০ সেকেন্ড
+    let editorialTickerId = null;
+
+    function isEditorialModalOpen() {
+        const edModal = document.getElementById("editorial-modal");
+        return !!(edModal && edModal.style.display === "flex");
+    }
+
+    function stopEditorialTicker() {
+        if (editorialTickerId !== null) {
+            clearInterval(editorialTickerId);
+            editorialTickerId = null;
+        }
+    }
+
+    function startEditorialTicker() {
+        stopEditorialTicker();
+        editorialTickerId = setInterval(() => {
+            if (typeof isReaderOpen !== "undefined" && isReaderOpen) return;
+            if (isEditorialModalOpen()) return;
+            if (typeof stepEditorial === "function") {
+                stepEditorial(1);
+            }
+        }, EDITORIAL_AUTO_MS);
+    }
+
+    // 'আগের' বা 'পরের' চাপলে টাইমার নতুন করে ১০ সেকেন্ড থেকে শুরু হবে
+    if (typeof window.stepEditorial === "function") {
+        const originalStepEditorial = window.stepEditorial;
+        window.stepEditorial = function (delta) {
+            originalStepEditorial(delta);
+            startEditorialTicker();
+        };
+    }
+
+    // রিডার বক্স খোলা বা বন্ধ করার সময় টাইমার আপডেট হবে; বন্ধ করলে আবার ১০ সেকেন্ড পরপর চলবে
+    if (typeof window.toggleEditorialReader === "function") {
+        const originalToggleReader = window.toggleEditorialReader;
+        window.toggleEditorialReader = function (forceState) {
+            originalToggleReader(forceState);
+            if (typeof isReaderOpen !== "undefined" && isReaderOpen) {
+                stopEditorialTicker();
+            } else {
+                startEditorialTicker();
+            }
+        };
+    }
+
+    // তালিকা মডাল বন্ধ করলে আবার টাইমার চালু হবে
+    if (typeof window.closeEditorialModal === "function") {
+        const originalCloseModal = window.closeEditorialModal;
+        window.closeEditorialModal = function () {
+            originalCloseModal();
+            startEditorialTicker();
+        };
+    }
+
+    const panelEl = document.getElementById("editorial-panel");
+    if (panelEl) {
+        panelEl.addEventListener("mouseenter", stopEditorialTicker);
+        panelEl.addEventListener("mouseleave", () => {
+            if (typeof isReaderOpen === "undefined" || !isReaderOpen) {
+                startEditorialTicker();
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startEditorialTicker, { once: true });
+    } else {
+        startEditorialTicker();
+    }
+})();
+</script>
+
+	
 </body>
 </html>
