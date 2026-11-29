@@ -5,9 +5,9 @@
   "display": "standalone",
   "name": "Type Rahmot",
   "orientation": "any",
-  "scope": "/Typing-jobs/",
+  "scope": "/",
   "short_name": "Type Rahmot",
-  "start_url": "/Typing-jobs/",
+  "start_url": "/",
   "theme_color": "#1a237e",
   "icons": [
     {
