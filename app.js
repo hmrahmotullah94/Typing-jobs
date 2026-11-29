@@ -32,7 +32,12 @@ if (pwaBar) {
 }
 
    
-  // Show the installation option when the browser allows installation.
+  
+    
+});
+
+
+// Show the installation option when the browser allows installation.
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferredPrompt = event;
@@ -40,8 +45,6 @@ if (pwaBar) {
 
     console.log('PWA installation is available.');
   });
-    
-});
 
 
 if (installButton) {
