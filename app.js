@@ -12,17 +12,6 @@ const pwaStatus = document.getElementById('pwaStatus');
 function isStandalone() {
     return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 }
-if (isStandalone() && pwaBar) {
-    pwaBar.hidden = true;
-}
-
-window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    if (pwaBar && !isStandalone()) {
-        pwaBar.hidden = false;
-    }
-
 
 
 // শুরুতে বাটন লুকিয়ে রাখুন (যতক্ষণ না ব্রাউজার নিশ্চিত করে যে অ্যাপটি ইনস্টল করা সম্ভব)
