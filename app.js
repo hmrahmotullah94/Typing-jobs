@@ -31,6 +31,15 @@ if (pwaBar) {
     pwaBar.hidden = true;
 }
 
+   
+  // Show the installation option when the browser allows installation.
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    showInstallBar();
+
+    console.log('PWA installation is available.');
+  });
     
 });
 
