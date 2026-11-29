@@ -1,4 +1,4 @@
-const CACHE_NAME = 'type-rahmot-v2.1;
+const CACHE_NAME = 'type-rahmot-v2.2;
 const APP_SHELL = [
     '/',
     '/index.html',
