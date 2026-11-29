@@ -10,7 +10,14 @@ const installButton = document.getElementById('installButton');
 const pwaStatus = document.getElementById('pwaStatus');
 
 
+// Show the installation option when the browser allows installation.
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    showInstallBar();
 
+    console.log('PWA installation is available.');
+  });
 
 function isStandalone() {
     return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -37,14 +44,7 @@ if (pwaBar) {
 });
 
 
-// Show the installation option when the browser allows installation.
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
-    deferredPrompt = event;
-    showInstallBar();
 
-    console.log('PWA installation is available.');
-  });
 
 
 if (installButton) {
