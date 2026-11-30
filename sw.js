@@ -1,4 +1,4 @@
-const CACHE_NAME = 'type-rahmot-v3.7';
+const CACHE_NAME = 'type-rahmot-v3.8';
 
 const FILES_TO_CACHE = [
   '/Typing-jobs/',
