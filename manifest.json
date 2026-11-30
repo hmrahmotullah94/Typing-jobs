@@ -5,9 +5,9 @@
   "display": "standalone",
   "name": "Type Rahmot",
   "orientation": "any",
-  "scope": "/",
+  "scope": "./",
   "short_name": "Type Rahmot",
-  "start_url": "/",
+  "start_url": "./",
   "theme_color": "#1a237e",
   "icons": [
     {
