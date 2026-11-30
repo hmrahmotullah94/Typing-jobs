@@ -25,11 +25,9 @@
     };
 })();
 
-
-
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
     });
 }
 
@@ -38,12 +36,10 @@ const pwaBar = document.getElementById('pwaBar');
 const installButton = document.getElementById('installButton');
 const pwaStatus = document.getElementById('pwaStatus');
 
-
-
-
 function isStandalone() {
     return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 }
+
 if (isStandalone() && pwaBar) {
     pwaBar.hidden = true;
 }
@@ -54,17 +50,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
     if (pwaBar && !isStandalone()) {
         pwaBar.hidden = false;
     }
-
-    
-
-   
-  
-    
 });
-
-
-
-
 
 if (installButton) {
     installButton.addEventListener('click', async () => {
@@ -79,7 +65,6 @@ if (installButton) {
         installButton.disabled = false;
     });
 }
-
 
 window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
