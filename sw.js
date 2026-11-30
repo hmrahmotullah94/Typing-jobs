@@ -1,5 +1,4 @@
 const CACHE_NAME = 'type-rahmot-v3.4;
-const CACHE_NAME = 'type-rahmot-offline-v3';
 const ASSETS = [
     './',
     './index.html',
