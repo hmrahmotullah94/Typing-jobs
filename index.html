@@ -2081,78 +2081,63 @@
 
 <script>
 (() => {
-    const EDITORIAL_AUTO_MS = 10000; // ১০ সেকেন্ড
-    let editorialTickerId = null;
+  // ১. Service Worker রেজিস্টার করা (অফলাইনে চালানোর জন্য সবচেয়ে জরুরি)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .then((reg) => {
+          if (reg.waiting) {
+            reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          }
+        })
+        .catch((err) => console.error('SW register failed:', err));
+    });
+  }
 
-    function isEditorialModalOpen() {
-        const edModal = document.getElementById("editorial-modal");
-        return !!(edModal && edModal.style.display === "flex");
-    }
+  // ২. PWA ইনস্টল বাটন লজিক
+  const bar = document.getElementById('pwaBar');
+  const btn = document.getElementById('installButton');
+  if (!bar || !btn) return;
 
-    function stopEditorialTicker() {
-        if (editorialTickerId !== null) {
-            clearInterval(editorialTickerId);
-            editorialTickerId = null;
-        }
-    }
+  let promptEvt = null;
+  const isStandalone = () =>
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: fullscreen)').matches ||
+    window.navigator.standalone === true;
 
-    function startEditorialTicker() {
-        stopEditorialTicker();
-        editorialTickerId = setInterval(() => {
-            if (typeof isReaderOpen !== "undefined" && isReaderOpen) return;
-            if (isEditorialModalOpen()) return;
-            if (typeof stepEditorial === "function") {
-                stepEditorial(1);
-            }
-        }, EDITORIAL_AUTO_MS);
-    }
+  const hideBar = () => {
+    bar.hidden = true;
+    bar.style.display = 'none';
+  };
 
-    // 'আগের' বা 'পরের' চাপলে টাইমার নতুন করে ১০ সেকেন্ড থেকে শুরু হবে
-    if (typeof window.stepEditorial === "function") {
-        const originalStepEditorial = window.stepEditorial;
-        window.stepEditorial = function (delta) {
-            originalStepEditorial(delta);
-            startEditorialTicker();
-        };
-    }
+  if (isStandalone()) return hideBar();
 
-    // রিডার বক্স খোলা বা বন্ধ করার সময় টাইমার আপডেট হবে; বন্ধ করলে আবার ১০ সেকেন্ড পরপর চলবে
-    if (typeof window.toggleEditorialReader === "function") {
-        const originalToggleReader = window.toggleEditorialReader;
-        window.toggleEditorialReader = function (forceState) {
-            originalToggleReader(forceState);
-            if (typeof isReaderOpen !== "undefined" && isReaderOpen) {
-                stopEditorialTicker();
-            } else {
-                startEditorialTicker();
-            }
-        };
-    }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    promptEvt = e;
+    bar.hidden = false;
+    bar.style.display = 'flex';
+    btn.hidden = false;
+    btn.disabled = false;
+    btn.style.display = 'inline-block';
+  });
 
-    // তালিকা মডাল বন্ধ করলে আবার টাইমার চালু হবে
-    if (typeof window.closeEditorialModal === "function") {
-        const originalCloseModal = window.closeEditorialModal;
-        window.closeEditorialModal = function () {
-            originalCloseModal();
-            startEditorialTicker();
-        };
+  btn.addEventListener('click', async () => {
+    if (!promptEvt) return;
+    const ev = promptEvt;
+    promptEvt = null;
+    btn.disabled = true;
+    try {
+      await ev.prompt();
+      const res = await ev.userChoice;
+      if (res && res.outcome === 'accepted') hideBar();
+      else btn.disabled = false;
+    } catch (_) {
+      btn.disabled = false;
     }
+  });
 
-    const panelEl = document.getElementById("editorial-panel");
-    if (panelEl) {
-        panelEl.addEventListener("mouseenter", stopEditorialTicker);
-        panelEl.addEventListener("mouseleave", () => {
-            if (typeof isReaderOpen === "undefined" || !isReaderOpen) {
-                startEditorialTicker();
-            }
-        });
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", startEditorialTicker, { once: true });
-    } else {
-        startEditorialTicker();
-    }
+  window.addEventListener('appinstalled', hideBar);
 })();
 </script>
 
