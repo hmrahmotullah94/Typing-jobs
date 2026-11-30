@@ -1,13 +1,12 @@
-const CACHE_NAME = 'type-rahmot-v3.6';
+const CACHE_NAME = 'type-rahmot-v3.7';
 
 const FILES_TO_CACHE = [
-  './',
-  './index.html',
-  './app.js',
-  './manifest.json',
-  './icon-512-maskable.png',
-  './icon-192.png',
-  './icon-512.png'
+  '/Typing-jobs/',
+  '/Typing-jobs/index.html',
+  '/Typing-jobs/app.js',
+  '/Typing-jobs/manifest.json',
+  '/Typing-jobs/icon-192.png',
+  '/Typing-jobs/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
