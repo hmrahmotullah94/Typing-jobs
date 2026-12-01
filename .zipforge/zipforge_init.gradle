@@ -160,7 +160,7 @@ def applyZipForgeAndroidConfig = { androidExt ->
         try { androidExt.compileOptions.sourceCompatibility = desiredVer } catch (ignored) {}
         try { androidExt.compileOptions.targetCompatibility = desiredVer } catch (ignored) {}
     } catch (ignored) {}
-    try { androidExt.defaultConfig.applicationId = 'com.zipforge.typingjobs' } catch (ignored) {}
+    try { androidExt.defaultConfig.applicationId = 'com.rahmot.typingjobs' } catch (ignored) {}
     try { androidExt.defaultConfig.versionCode = 1 } catch (ignored) {}
     try { androidExt.defaultConfig.versionName = '1.0.0' } catch (ignored) {}
     try { androidExt.lint.abortOnError = false; androidExt.lint.checkReleaseBuilds = false } catch (ignored) {}

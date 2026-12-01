@@ -39,7 +39,7 @@ jobs:
           WEB_DIR="www"
           npm install --legacy-peer-deps --prefer-offline --no-audit --no-fund @capacitor/core@^6 @capacitor/cli@^6 @capacitor/android@^6
           rm -f capacitor.config.json capacitor.config.ts
-          npx cap init "Typing Jobs" "com.zipforge.typingjobs" --web-dir "$WEB_DIR"
+          npx cap init "Typing Jobs" "com.rahmot.typingjobs" --web-dir "$WEB_DIR"
           REMOTE_URL=""
           for f in remote-url.txt www/remote-url.txt; do if [ -f "$f" ]; then REMOTE_URL=$(head -1 "$f" | tr -d '[:space:]'); break; fi; done
           if [ -n "$REMOTE_URL" ]; then
