@@ -4,317 +4,269 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#1a237e">
-    <meta name="description" content="বাংলা ও ইংরেজি টাইপিং অনুশীলনের ইনস্টলযোগ্য, অফলাইন-সক্ষম PWA অ্যাপ।">
+    <meta name="description" content="বাংলা ও ইংরেজি টাইপিং অনুশীলনের ইনস্টলযোগ্য, অফলাইন-সক্ষম অ্যাপ।">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Type Rahmot">
-    <link rel="manifest" href="./manifest.json">
-    <link rel="icon" type="image/png" href="./icon-512-maskable.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <title>Typing Jobs</title>
     <style>
         :root { --primary: #1a237e; --secondary: #b71c1c; --accent: #00b8d4; --bg: #e0e4e8; --card-bg: #ffffff; --text-main: #1c1e21; --display-bg: #121212; --display-text: #eceff1; }
         [data-theme="midnight"] { --primary: #3949ab; --bg: #0a192f; --card-bg: #112240; --text-main: #ccd6f6; --display-bg: #020c1b; --display-text: #64ffda; }
         [data-theme="forest"] { --primary: #05e8e5; --bg: #1b5e20; --card-bg: #2e7d32; --text-main: #e8f5e9; --display-bg: #002400; --display-text: #a5d6a7; }
         [data-theme="dark"] { --primary: #424242; --bg: #121212; --card-bg: #1e1e1e; --text-main: #ffffff; --display-bg: #000000; --display-text: #00ff00; }
-        * { box-sizing: border-box; }
-        html, body { width: 100%; min-height: 100%; margin: 0; }
-        body { padding: max(18px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif; background: var(--bg); color: var(--text-main); transition: background-color 0.35s, color 0.35s; }
-        .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 10px; background: var(--card-bg); border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
-        .branding-container { text-align: center; margin-bottom: 16px; }
-        .brand-header-row { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
-        .main-title { font-size: 30px; font-weight: 800; color: var(--primary); margin: 0; letter-spacing: 1px; text-transform: uppercase; }
-        .sub-branding { font-size: 13px; color: var(--accent); font-weight: bold; margin-top: 5px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        body { margin: 0; min-height: 100vh; padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif; background: var(--bg); color: var(--text-main); transition: background-color 0.4s, color 0.4s; box-sizing: border-box; }
+        .container { max-width: 950px; margin: 0 auto; background: var(--card-bg); padding: 30px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+        .branding-container { text-align: center; margin-bottom: 25px; }
+        .main-title { font-size: 32px; font-weight: 800; color: var(--primary); margin: 0; letter-spacing: 2px; text-transform: uppercase; }
+        .sub-branding { font-size: 14px; color: var(--accent); font-weight: bold; margin-top: 5px; display: flex; align-items: center; justify-content: center; gap: 10px; }
         .sub-branding a { display: inline-grid; place-items: center; color: #1877F2; text-decoration: none; }
-        .sub-branding svg { width: 20px; height: 20px; fill: currentColor; }
-        .setup-row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-        select, button, input, textarea { font-family: inherit; font-size: 12px; border-radius: 8px; border: 1px solid #ccc; padding: 6px 8px; }
-        button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-        #meaning-display { text-align: center; font-size: 19px; font-weight: bold; color: var(--secondary); margin-bottom: 8px; min-height: 24px; }
-        .typing-area { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; width: 100%; }
-        #display-text { position: relative; background: var(--display-bg); color: var(--display-text); border-left: 6px solid var(--accent); border-radius: 12px; padding: 12px; min-height: 165px; max-height: 230px; overflow-y: auto; font-size: 20px; line-height: 1.4; word-break: break-word; text-align: left; }
+        .sub-branding svg { width: 22px; height: 22px; fill: currentColor; }
+        #display-text { position: relative;
+            background: var(--display-bg);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 20px;
+            line-height: 1.3;
+            color: var(--display-text);
+            border-left: 8px solid var(--accent);
+            min-height: 180px;
+            max-height: 260px;
+            overflow-y: auto;
+            text-align: left;
+            white-space: normal;
+            word-break: break-word;
+            box-sizing: border-box;
+        }
         .char { position: relative; display: inline; border-bottom: 2px solid transparent; white-space: pre-wrap; }
         .correct { color: #4caf50; }
         .wrong { color: #fff; background: #ff1744; border-radius: 4px; }
         .current { border-bottom: 3px solid var(--accent); background: rgba(0, 184, 212, 0.3); }
-        textarea#input-area { width: 100%; height: 230px; padding: 12px; border: 3px solid var(--primary); border-radius: 12px; font-size: 19px; line-height: 1.4; outline: none; resize: none; background: var(--card-bg); color: var(--text-main); word-break: break-word; padding-bottom: 32px; scroll-padding-bottom: 42px; }
-        body.paper-mode-active #display-text { display: none !important; }
-        body.paper-mode-active .typing-area { display: block !important; grid-template-columns: 1fr !important; }
-        body.paper-mode-active textarea#input-area { height: 240px !important; width: 100% !important; }
-        .stats { display: flex; justify-content: space-between; margin-top: 10px; gap: 6px; }
-        .stat-box { flex: 1; background: var(--primary); color: white; padding: 6px 4px; border-radius: 8px; text-align: center; }
-        .stat-box span { display: block; font-size: 16px; font-weight: bold; color: #ffeb3b; margin-top: 2px; }
-
-        /* রেজাল্ট/স্পিড বক্সের ঠিক নিচে ফিক্সড-পজিশন সম্পাদকীয় প্যানেল (ফ্লোটিং নয়) */
-        .editorial-panel {
-            margin-top: 5px;
-            margin-bottom: 5px;
-            background: rgba(128, 128, 128, 0.08);
-            border: 1.5px solid rgba(128, 128, 128, 0.25);
-            border-left: 4px solid var(--accent);
-            border-radius: 10px;
-            padding: 5px 7px;
+        textarea#input-area {
+            width:100%;
+            height:180px;
+            padding:10px;
+            border:3px solid var(--primary);
+            border-radius:12px;
+            font-size:18px;
+            line-height:1.3;
+            outline:none;
+            resize:none;
+            background:var(--card-bg);
+            color:var(--text-main);
+            box-sizing:border-box;
         }
-        .editorial-top-row {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 5px;
-            flex-wrap: wrap;
-        }
-        .editorial-headline-wrap {
-            flex: 1 1 360px;
-            min-width: 0;
-        }
-        .editorial-tag-line {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-wrap: wrap;
-            margin-bottom: 5px;
-        }
-        .ed-source-badge {
-            font-size: 8px;
-            font-weight: 800;
-            padding: 3px 5px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-        .ed-source-badge.bn { background: #22c55e; color: #052e16; }
-        .ed-source-badge.en { background: #38bdf8; color: #082f49; }
-        .ed-meta-text {
-            font-size: 10px;
-            opacity: 0.82;
-            font-weight: 600;
-        }
-        .ed-two-line-headline {
-            margin: 0;
-            font-size: 14px;
-            font-weight: 700;
-            line-height: 1;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            cursor: pointer;
-        }
-        .editorial-controls {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-        .ed-btn {
-            border: 0;
-            border-radius: 5px;
-            padding: 5px 8px;
-            font-size: 10px;
-            font-weight: 700;
-            cursor: pointer;
-            background: var(--primary);
-            color: #ffffff;
-        }
-        .ed-btn:hover { filter: brightness(1.12); }
-        .ed-btn.read-btn { background: #0284c7; color: #ffffff; }
-        .ed-btn.add-btn { background: #0d9488; color: #ffffff; }
-        .ed-btn.list-btn { background: #475569; color: #ffffff; }
-
-        .editorial-reader-box {
-            display: none;
-            margin-top: 8px;
-            padding: 8px;
-            border-radius: 10px;
-            background: var(--card-bg);
-            border: 1px solid rgba(128, 128, 128, 0.25);
-            font-size: 15px;
-            line-height: 1.2;
-            max-height: 220px;
-            overflow-y: auto;
-            text-align: left;
-        }
-        .editorial-reader-box.open { display: block; }
-        .editorial-reader-footer {
-            margin-top: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 5px;
-            flex-wrap: wrap;
-            font-size: 15px;
-            opacity: 0.85;
-        }
-
-        /* Sidebar */
-        .sidebar { position: fixed; top: 0; right: -340px; width: 270px; max-width: calc(100vw - 56px); height: 100%; background: var(--card-bg); color: var(--text-main); box-shadow: -10px 0 30px rgba(0,0,0,0.3); transition: right 0.3s ease; z-index: 1001; padding: 14px; overflow-y: auto; }
+        .sidebar { position: fixed; top: 0; right: -350px; width: 300px; height: 100%; background: var(--card-bg); box-shadow: -10px 0 30px rgba(0,0,0,0.3); transition: 0.4s; z-index: 1000; padding: 25px; overflow-y: auto; }
         .sidebar.active { right: 0; }
-        .sidebar label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
-        .sidebar-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(1px); visibility: hidden; opacity: 0; transition: 0.25s ease; z-index: 1000; }
-        .sidebar-overlay.active { visibility: visible; opacity: 1; }
-        .toggle-btn { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: 46px; height: 46px; padding: 0; border: 0; background: var(--accent); color: white; border-radius: 30%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1200; font-size: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-
-        /* Modals */
-        #modal, #leaderboard-modal, #editorial-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center; padding: 15px; }
-        .modal-body { background: var(--card-bg); color: var(--text-main); padding: 15px; border-radius: 20px; text-align: center; border: 4px solid var(--primary); width: min(680px, 95vw); max-height: 85vh; overflow-y: auto; }
-        .lb-btn-row { display: flex; justify-content: center; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(1px);
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s ease;
+            z-index: 1000;
+            padding: 25px;
+            overflow-y: auto;
+            will-change: right;
+        }
+        .sidebar-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        body.paper-mode-active #display-text {
+            display: none !important;
+        }
+        body.paper-mode-active .typing-area {
+            grid-template-columns: 1fr !important;
+            display: block !important;
+        }
+        body.paper-mode-active textarea#input-area {
+            height: 240px !important;
+            min-height: 200px !important;
+            width: 100% !important;
+        }
+        .toggle-btn { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); width: 45px; height: 50px; padding: 0; border: 0; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1001; font-size: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+        .stats { display: flex; justify-content: space-between; margin-top: 15px; gap: 10px; }
+        .stat-box { flex: 1; background: var(--primary); color: white; padding: 10px; border-radius: 10px; text-align: center; }
+        .stat-box span { display: block; font-size: 20px; font-weight: bold; color: #ffeb3b; }
+        #meaning-display { text-align: center; font-size: 20px; font-weight: bold; color: var(--secondary); margin-bottom: 5px; min-height: 20px; }
+        #modal, #leaderboard-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center; padding: 15px; }
+        .modal-body { background: var(--card-bg); color: var(--text-main); padding: 25px; border-radius: 20px; text-align: center; border: 5px solid var(--primary); width: min(460px, 95vw); max-height: 85vh; overflow-y: auto; }
+        .lb-btn-row { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
         .lb-open-btn { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; }
-        .lb-tab-row, .lb-lang-row { display: flex; justify-content: center; gap: 5px; margin: 5px 0; flex-wrap: wrap; }
-        .lb-tab-btn, .lb-lang-btn { background: transparent; color: var(--text-main); border: 1px solid var(--primary); padding: 5px 6px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 10px; }
-        .lb-tab-btn.active, .lb-lang-btn.active { background: var(--primary); color: #fff; }
-        .lb-status-note { font-size: 15px; opacity: 0.85; margin-top: 8px; }
-        .lb-table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 15px; text-align: left; }
+        .lb-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; text-align: left; }
         .lb-table th, .lb-table td { padding: 8px 6px; border-bottom: 1px solid rgba(128,128,128,0.25); }
         .lb-table th { color: var(--primary); font-weight: 800; }
-
-        .ed-list-box { margin-top: 5px; margin-bottom: 5px; display: flex; flex-direction: column; gap: 10px; text-align: left; max-height: 55vh; overflow-y: auto; }
-        .ed-item-card { border: 1px solid rgba(128,128,128,0.28); border-radius: 8px; padding: 8px; background: rgba(128,128,128,0.06); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-        .ed-item-title { margin: 4px 0; font-size: 12px; font-weight: 700; }
-        .ed-item-preview { margin: 4px 0 0; font-size: 12px; opacity: 0.85; line-height: 1.2; }
-        .ed-item-actions { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
-
-        .ed-toast {
-            position: fixed;
-            bottom: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #0f172a;
-            color: #fff;
-            border: 1px solid var(--accent);
-            padding: 8px 16px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 700;
-            z-index: 2500;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            display: none;
-        }
-
-        /* PWA Bar */
-        .pwa-bar { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 1500; display: flex; align-items: center; gap: 10px; max-width: min(440px, calc(100vw - 32px)); padding: 10px 14px; color: #fff; background: rgba(18, 18, 18, .94); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; box-shadow: 0 12px 35px rgba(0,0,0,.3); backdrop-filter: blur(10px); }
+        .setup-row { display: flex; gap: 8px; margin-bottom: 12px; }
+        select, input, button { padding: 5px; border-radius: 6px; border: 1px solid #ccc; font-family: inherit; }
+        button, select, textarea, input { font-size: 14px; }
+        button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+        .pwa-bar { position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 1200; display: flex; align-items: center; gap: 10px; max-width: min(420px, calc(100vw - 40px)); padding: 10px 12px; color: #fff; background: rgba(18, 18, 18, .92); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; box-shadow: 0 12px 35px rgba(0,0,0,.28); backdrop-filter: blur(12px); }
         .pwa-bar[hidden] { display: none; }
-        .pwa-bar button { flex: 0 0 auto; border: 0; color: #071d22; background: #7ee7f3; font-weight: 700; cursor: pointer; padding: 7px 12px; }
+        .pwa-bar button { flex: 0 0 auto; border: 0; color: #071d22; background: #7ee7f3; font-weight: 700; cursor: pointer; }
         .pwa-status { font-size: 13px; line-height: 1.35; }
-
-        @media (max-width: 699px) {
-            .typing-area { grid-template-columns: 1fr; }
+        @media (max-width: 640px) {
+            body { padding: max(70px, env(safe-area-inset-top)) 10px max(88px, env(safe-area-inset-bottom)); }
+            .container { padding: 18px 14px; border-radius: 14px; }
+            .main-title { font-size: 25px; letter-spacing: 1px; }
+            .sub-branding { font-size: 11px; }
             .setup-row { display: grid; grid-template-columns: 1fr 1fr; }
             #lesson-sel { grid-column: 1 / -1; }
-            .main-title { font-size: 24px; }
-            .stats { gap: 4px; }
+            #display-text { position: relative; padding: 18px 14px; font-size: 23px; line-height: 1.3; }
+            textarea#input-area { height: 115px; font-size: 15px; line-height: 1.3; }
+            .stats { gap: 6px; }
             .stat-box { padding: 8px 4px; font-size: 13px; }
-            .stat-box span { font-size: 16px; }
-            .ed-item-card { flex-direction: column; }
-            .ed-item-actions { flex-direction: row; width: 100%; }
+            .stat-box span { font-size: 17px; }
+            .sidebar { width: min(150px, calc(100vw - 70px)); padding: 22px; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
         }
+        .typing-area { width:100%; display:flex; flex-direction:column; gap:15px; }
+        #display-text { position: relative; width:100%; min-height:120px; max-height:130px; overflow-y:auto; box-sizing:border-box; }
+        textarea#input-area { width:100%; min-height:120px; box-sizing:border-box; }
+        @media (orientation:landscape) {
+            .typing-area { display:grid; grid-template-columns:1fr 1fr; gap:15px; align-items:stretch; width:100%; }
+            #display-text { position: relative; min-height:120px; max-height:130px; font-size:20px; padding:5px; overflow-y:auto; }
+            textarea#input-area { height:120px; min-height:120px; font-size:20px; padding:5px; }
+        }
+        @media (max-width:699px) and (orientation:portrait) {
+            .typing-area { display:block; }
+            #display-text { position: relative; margin-bottom:10px; min-height:160px; font-size:21px; }
+            textarea#input-area { height:130px; min-height:120px; font-size:20px; }
+        }
+        @media (min-width:1000px) {
+            .typing-area { gap:25px; }
+            #display-text { position: relative; font-size:18px; }
+            textarea#input-area { font-size:15px; }
+        }
+        @media screen and (orientation: landscape) {
+            body { 
+        
+                padding:5px; }
+            .container { max-width:none !important; width:100% !important; box-sizing:border-box; }
+        }
+        * { box-sizing:border-box; }
+        html,body { width:100%; min-height:100%; margin:0; }
+        body { padding:8px; font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif; background:var(--bg); color:var(--text-main); }
+        .container { width:100%; max-width:none; min-height:100vh; margin:auto; padding:10px; background:var(--card-bg); border-radius:20px; box-shadow: 0 15px 35px rgba(0,0,0,.15); }
+        .branding-container { text-align:center; margin-bottom:10px; }
+        .main-title { margin:0; font-size:32px; color:var(--primary); font-weight:800; }
+        .sub-branding { margin-top:5px; color:var(--accent); font-weight:bold; }
+        .setup-row { display:flex; gap:10px; margin-bottom:10px; }
+        select, button, input, textarea { font-family:inherit; font-size:14; }
+        #meaning-display { text-align:center; color:var(--secondary); font-size:20px; font-weight:bold; min-height:20px; }
+        .typing-area { display:grid; grid-template-columns: 2fr 3fr; gap:5px; width:100%; }
+        #display-text { position: relative; background:var(--display-bg); color:var(--display-text); border-left: 5px solid var(--accent); border-radius:10px; padding:3px; min-height:140px; max-height:170px; overflow-y:auto; font-size:20px; line-height:1.3; word-break:break-word; }
+        .char { white-space:pre-wrap; }
+        .correct { color:#4caf50; }
+        .wrong { color:white; background:#ff1744; }
+        .current { background:rgba(0,184,212,.3); border-bottom:3px solid var(--accent); }
+        textarea#input-area { width:100%; height:170px; padding:3px; border: 3px solid var(--primary); border-radius:10px; resize:none; font-size:20px; line-height:1.3; word-break:break-word; background:var(--card-bg); color:var(--text-main); }
+        .stats { display:flex; gap:10px; margin-top:5px; }
+        .stat-box { flex:1; background:var(--primary); color:white; padding:3px; border-radius:12px; text-align:center; }
+        .stat-box span { display:block; font-size:22px; color:#ffeb3b; }
+        .sidebar { position:fixed; top:0; right:-350px; width:50%; height:100%; background:var(--card-bg); padding:25px; transition:.3s; z-index:1000; }
+        .sidebar.active { right:0; }
+        .toggle-btn { position:fixed; top:5px; right:20px; width:45px; height:45px; border:none; border-radius:30%; background:var(--accent); color:white; font-size:22px; z-index:1200; cursor:pointer; }
+        .pwa-bar { position:fixed; bottom:20px; left:20px; display:flex; gap:10px; align-items:center; padding:10px 15px; background:#121212; color:white; border-radius:15px; z-index:2000; }
+        @media screen and (orientation:portrait) {
+            body { 
+                  display: flex;
+        flex-direction: column;
+        justify-content: flex-end; /* পুরো বডি নিচে নামাবে, উপরে জায়গা ফাঁকা রাখবে */
+        min-height: 120dvh;
+                padding:10px; }
+            .typing-area { grid-template-columns:1fr; }
+            textarea#input-area { height:140px; font-size:20px; }
+            #display-text { position: relative; min-height:170px; font-size:20px; }
+            .setup-row { display:grid; grid-template-columns:1fr 1fr; }
+        }
+        @media(max-width:500px) {
+            .container { padding:10px; border-radius:12px; }
+            .main-title { font-size:25px; }
+        }
     </style>
 </head>
 <body>
-<div id="ed-toast" class="ed-toast"></div>
-
 <div class="pwa-bar" id="pwaBar">
-    <button type="button" id="installButton">অ্যাপ ইনস্টল</button>
-    <span class="pwa-status" id="pwaStatus">ফোন বা কম্পিউটারে PWA হিসেবে ইনস্টল করুন</span>
+    <button id="installButton">অ্যাপ ইনস্টল</button>
+    <span id="pwaStatus">ফোন বা কম্পিউটারে অ্যাপ হিসেবে রাখুন</span>
 </div>
 
 <div id="modal">
     <div class="modal-body">
-        <h2 style="color:var(--accent); margin-top:0;">কমপ্লিট!</h2>
-        <div id="res-data" style="margin:15px 0; font-size:19px; color: var(--text-main);"></div>
-        <div id="sync-status" style="font-size:13px; color:var(--accent); font-weight:bold; margin-bottom:8px;"></div>
+        <h2 style="color:var(--accent)">কমপ্লিট!</h2>
+        <div id="res-data" style="margin:15px 0; font-size:20px; color: var(--text-main);"></div>
         <div class="lb-btn-row">
-            <button type="button" class="lb-open-btn" onclick="openLeaderboard()">🌐 লিডারবোর্ড দেখুন</button>
+            <button type="button" class="lb-open-btn" onclick="openLeaderboard()">🏆 লিডারবোর্ড দেখুন</button>
         </div>
         <hr>
-        <p style="font-weight: bold; color: var(--secondary); margin-bottom:0;">Type Enter for next & Esc for clearing</p>
+        <p style="font-weight: bold; color: var(--secondary);">Type Enter for next & Esc for clearing</p>
     </div>
 </div>
 
 <div id="leaderboard-modal">
     <div class="modal-body">
-        <h2 style="color:var(--accent); margin-top:0;">🏆 লিডারবোর্ড</h2>
-        <div class="lb-tab-row">
-            <button type="button" id="tab-local" class="lb-tab-btn" onclick="switchLeaderboardTab('local')">📱 লোকাল</button>
-            <button type="button" id="tab-online" class="lb-tab-btn active" onclick="switchLeaderboardTab('online')">🌐 অনলাইন</button>
-        </div>
-        <div class="lb-lang-row">
-            <button type="button" id="lang-filter-all" class="lb-lang-btn active" onclick="setLeaderboardLangFilter('ALL')">সব</button>
-            <button type="button" id="lang-filter-bn" class="lb-lang-btn" onclick="setLeaderboardLangFilter('BN')">বাংলা (BN)</button>
-            <button type="button" id="lang-filter-en" class="lb-lang-btn" onclick="setLeaderboardLangFilter('EN')">English (EN)</button>
-        </div>
+        <h2 style="color:var(--accent); margin-top:0;">🏆 লিডারবোর্ড (Top Scores)</h2>
         <div id="leaderboard-content"></div>
-        <div id="leaderboard-note" class="lb-status-note"></div>
         <div class="lb-btn-row" style="margin-top:16px;">
-            <button type="button" id="refreshLbBtn" class="lb-open-btn" style="background:#00897b;" onclick="fetchOnlineLeaderboard()">রিফ্রেশ</button>
-            <button type="button" id="clearLocalLbBtn" class="lb-open-btn" style="background:#c62828; display:none;" onclick="clearLocalLeaderboard()">লোকাল মুছুন</button>
+            <button type="button" class="lb-open-btn" style="background:#c62828;" onclick="clearLeaderboard()">মুছুন</button>
             <button type="button" class="lb-open-btn" style="background:#546e7a;" onclick="closeLeaderboard()">বন্ধ করুন</button>
         </div>
     </div>
 </div>
 
-<div id="editorial-modal">
-    <div class="modal-body">
-        <h3 style="color:var(--accent); margin-top:0;">📰 সাম্প্রতিক আলোচিত সম্পাদকীয়</h3>
-        <p style="margin:4px 0 10px; font-size:8px; opacity:0.85;">The Daily Star (Editorial) ও প্রথম আলো (সম্পাদকীয়) থেকে সংগৃহীত ও ১০ মিনিট টাইপিং উপযোগী (~১০০–১৫০ শব্দ) টেক্সট</p>
-        <div class="lb-lang-row">
-            <button type="button" id="ed-filter-all" class="lb-lang-btn active" onclick="setEditorialFilter('ALL')">সব</button>
-            <button type="button" id="ed-filter-bn" class="lb-lang-btn" onclick="setEditorialFilter('BN')">প্রথম আলো (BN)</button>
-            <button type="button" id="ed-filter-en" class="lb-lang-btn" onclick="setEditorialFilter('EN')">The Daily Star (EN)</button>
-        </div>
-        <div id="editorial-list-box" class="ed-list-box"></div>
-        <div class="lb-btn-row" style="margin-top:14px;">
-            <button type="button" class="lb-open-btn" style="background:#00897b;" onclick="syncEditorials(true)">🔄 লাইভ আপডেট আনুন</button>
-            <button type="button" class="lb-open-btn" style="background:#546e7a;" onclick="closeEditorialModal()">বন্ধ করুন</button>
-        </div>
-    </div>
-</div>
-
+<!-- সেটিং বাটন -->
 <button class="toggle-btn" type="button" aria-label="সেটিংস খুলুন বা বন্ধ করুন" aria-controls="side" onclick="toggleSidebar()">⚙</button>
 
+<!-- ব্যাকগ্রাউন্ড ওভারলে -->
 <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
 <div class="sidebar" id="side">
-    <h3 style="text-align: center; margin-top:0;">সেটিংস</h3>
+    <h3 style="text-align: center;">সেটিংস</h3>
 
-    <label for="player-name">আমার নাম (লিডারবোর্ড):</label>
-    <input type="text" id="player-name" placeholder="আপনার নাম লিখুন" onchange="savePlayerName(this.value)" style="width:100%; margin-bottom:14px;">
+    <label>আপনার নাম (লিডারবোর্ড):</label>
+    <input type="text" id="player-name" placeholder="আপনার নাম লিখুন" onchange="savePlayerName(this.value)" style="width:100%; margin-bottom:15px;">
 
     <label>লিডারবোর্ড:</label>
-    <button type="button" id="leaderboardBtn" onclick="openLeaderboard()" style="width:100%; background:#1a237e; color:white; font-weight:bold; margin-bottom:14px; cursor:pointer;">
+    <button type="button" id="leaderboardBtn" onclick="openLeaderboard()" style="width:100%; background:#1a237e; color:white; font-weight:bold; margin-bottom:15px; cursor:pointer;">
         🏆 লিডারবোর্ড দেখুন
     </button>
 
-    <label>সম্পাদকীয় ফিড ও লিস্ট:</label>
-    <button type="button" onclick="openEditorialModal()" style="width:100%; background:#0284c7; color:white; font-weight:bold; margin-bottom:14px; cursor:pointer;">
-        📰 সম্পাদকীয় তালিকা ও কাস্টমে অ্যাড
-    </button>
-
+    <!-- শিট দেখে টাইপ করার বাটন -->
     <label>ফিজিক্যাল শিট টাইপিং:</label>
-    <button type="button" id="paperBtn" onclick="togglePaperMode()" style="width:100%; background:#00897b; color:white; font-weight:bold; margin-bottom:14px; cursor:pointer;">
+    <button id="paperBtn" onclick="togglePaperMode()" style="width:100%; background:#00897b; color:white; font-weight:bold; margin-bottom:15px; cursor:pointer;">
         শিট দেখে টাইপ: OFF
     </button>
 
+
+    <!-- বিজয় / নরমাল টাইপিং টগল বাটন -->
     <label>টাইপিং মোড:</label>
-    <button type="button" id="bijoyBtn" onclick="toggleBijoyMode()" style="width:100%; background:#2e7d32; color:white; font-weight:bold; margin-bottom:14px; cursor:pointer;">
-        বিজয় টাইপিং: ON
+    <button id="bijoyBtn" onclick="toggleBijoyMode()" style="width:100%; background:#2e7d32; color:white; font-weight:bold; margin-bottom:15px; cursor:pointer;">
+        বিজয় টাইপিং: ON
     </button>
 
-    <label for="f-style">ফন্ট স্টাইল:</label>
-    <select id="f-style" onchange="updateFStyle(this.value)" style="width:100%; margin-bottom:10px;">
+    
+    <label>ফন্ট স্টাইল:</label>
+    <select id="f-style" onchange="updateFStyle(this.value)" style="width:100%; margin-bottom:15px;">
         <option value="'Nikosh'">Nikosh (Standard)</option>
         <option value="'SolaimanLipi'">SolaimanLipi</option>
         <option value="'Hind Siliguri'">Hind Siliguri</option>
         <option value="'Noto Sans Bengali'">Noto Sans</option>
         <option value="'Tiro Bangla'">Tiro Bangla</option>
     </select>
-
-    <label for="f-size">ফন্ট সাইজ (px):</label>
-    <input type="number" id="f-size" value="20" onchange="updateFSize(this.value)" style="width:100%; margin-bottom:14px;">
-
-    <label for="t-style">থিম পরিবর্তন:</label>
-    <select id="t-style" onchange="updateTheme(this.value)" style="width:100%; margin-bottom:14px;">
+    <label>ফন্ট সাইজ (px):</label>
+    <input type="number" id="f-size" value="20" onchange="updateFSize(this.value)" style="width:92%; margin-bottom:15px;">
+    <label>থিম পরিবর্তন:</label>
+    <select id="t-style" onchange="updateTheme(this.value)" style="width:100%; margin-bottom:15px;">
         <option value="light">Light Mode</option>
         <option value="midnight">Midnight Blue</option>
         <option value="forest">Forest Green</option>
@@ -324,56 +276,23 @@
     <hr>
 
     <label>টাইপিং টেস্ট মোড:</label>
-    <button type="button" id="testBtn" onclick="toggleTestMode()" style="width:100%; background:#00897b; color:white; font-weight:bold;">
+    <button id="testBtn" onclick="toggleTestMode()" style="width:100%; background:#00897b; color:white; font-weight:bold;">
         Test OFF
     </button>
 
     <hr>
 
-    <label for="c-in">কাস্টম প্যারাগ্রাফ সেভ:</label>
+    <label>কাস্টম প্যারাগ্রাফ সেভ:</label>
     <textarea id="c-in" style="width:100%; height:70px; margin-top:5px;" placeholder="নিজের টেক্সট এখানে দিন...(if any problem or suggestion, WhatsApp 01897502833)"></textarea>
-    <button type="button" onclick="saveC()" style="width:100%; margin-top:8px; background:var(--primary); color:white; border:none; cursor:pointer; font-weight:bold;">সেভ করুন</button>
+    <button onclick="saveC()" style="width:100%; margin-top:8px; background:var(--primary); color:white; border:none; cursor:pointer; font-weight:bold;">সেভ করুন</button>
     <div id="c-list" style="margin-top:10px; max-height:150px; overflow-y:auto;"></div>
 </div>
 
 <div class="container">
-	
     <div class="branding-container">
-        <div class="brand-header-row">
-            <h1 class="main-title">Typing⌨️📲Jobs💻</h1>
-        </div>
+        <h1 class="main-title">Typing⌨️📲Jobs💻</h1>
         <div class="sub-branding">DEVELOPED🛠️ BY RAHMOTULLAH, CST-6,RU👉<a href="https://www.facebook.com/rahmotullah.ru.bd" target="_blank" rel="noopener noreferrer" aria-label="ফেসবুক প্রোফাইল"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.25 10.44 22v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.09 0 2.23.2 2.23.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56v1.9h2.78l-.44 2.91h-2.34V22C18.34 21.25 22 17.08 22 12.06Z"/></svg></a></div>
     </div>
-        <!-- সময় ও স্পিড বক্সের ঠিক নিচে ফিক্সড পজিশনে সম্পাদকীয় প্যানেল -->
-    <section id="editorial-panel" class="editorial-panel" aria-label="সম্পাদকীয় নোটিশ ও পাঠক প্যানেল">
-        <div class="editorial-top-row">
-            <div class="editorial-headline-wrap">
-                <div class="editorial-tag-line">
-                    <span id="ed-panel-badge" class="ed-source-badge bn">প্রথম আলো</span>
-                    <span id="ed-panel-meta" class="ed-meta-text">লোড হচ্ছে...</span>
-                </div>
-                <h2 id="ed-panel-headline" class="ed-two-line-headline" onclick="toggleEditorialReader()" title="সম্পাদকীয় পড়তে ক্লিক করুন">
-                    সম্পাদকীয় লোড হচ্ছে...
-                </h2>
-            </div>
-            <div class="editorial-controls">
-                <button type="button" class="ed-btn" onclick="stepEditorial(-1)" title="আগের সম্পাদকীয়">‹ আগের</button>
-                
-                <button type="button" class="ed-btn read-btn" id="ed-read-toggle-btn" onclick="toggleEditorialReader()">📖 সম্পাদকীয় পড়ুন</button>
-                <button type="button" class="ed-btn add-btn" onclick="addCurrentEditorialToCustom(true)">+ কাস্টমে যোগ</button>
-				<button type="button" class="ed-btn" onclick="stepEditorial(1)" title="পরের সম্পাদকীয়">পরের ›</button>
-                <button type="button" class="ed-btn list-btn" onclick="openEditorialModal()">📋 সব তালিকা</button>
-            </div>
-        </div>
-
-        <div id="editorial-reader-box" class="editorial-reader-box">
-            <div id="editorial-reader-body"></div>
-            <div class="editorial-reader-footer">
-                <span id="editorial-reader-count"></span>
-                <button type="button" class="ed-btn add-btn" onclick="addCurrentEditorialToCustom(true)">এই সম্পাদকীয় কাস্টমে যুক্ত করে টাইপ করুন</button>
-            </div>
-        </div>
-    </section>
     <div class="setup-row">
         <select id="lang" onchange="initApp()" style="flex:1;"><option value="bn">📗বাংলা</option><option value="en" selected>English📕</option></select>
         <select id="mode" onchange="initApp()" style="flex:1;"><option value="words">📖শব্দ (৫ বার)</option><option value="para">📑বাক্য</option><option value="custom">✍️কাস্টম(Go setting to add)</option></select>
@@ -385,18 +304,14 @@
         <textarea id="input-area" placeholder="Type👇here...(মোবাইলে বিজয় বাংলা টাইপের জন্য মোবাইলের ডিফল্ট/গুগল কী-বোর্ডে English সিলেক্ট করে রাখুন, *শিট/পেপার টাইপিং শেষে Word count দেখতে হলে Ctrl+c চাপুন)" autocomplete="off" spellcheck="false"></textarea>
     </div>
     <div class="stats">
-        <div class="stat-box">🕰️সময়<span id="st-time">০</span></div>
-        <div class="stat-box">wpm⏰<span id="st-wpm">০</span></div>
-        <div class="stat-box">👍নির্ভুলতা<span id="st-acc">১০০%</span></div>
+        <div class="stat-box">🕰️সময় <span id="st-time">০</span></div>
+        <div class="stat-box">WPM⏰ <span id="st-wpm">০</span></div>
+        <div class="stat-box">👍নির্ভুলতা <span id="st-acc">১০০%</span></div>
         <div class="stat-box">মোট📄শব্দ<span id="st-wrong">0</span></div>
     </div>
-
-
 </div>
 
 <script>
-    const FIREBASE_DB_URL = "https://typing-job-6ddbd-default-rtdb.asia-southeast1.firebasedatabase.app";
-
     const meanings = {
         "Accommodation": "আবাসন", "Achievement": "অর্জন", "Acquaintance": "পরিচিতি", "Aggressive": "আক্রমণাত্মক", "Amateur": "অপেশাদার",
         "Appearance": "উপস্থিতি", "Argument": "যুক্তি", "Beginning": "শুরু", "Believe": "বিশ্বাস করা", "Business": "ব্যবসা",
@@ -754,133 +669,10 @@
         "International cooperation and diplomatic dialogue are crucial for preserving global peace and addressing shared challenges."
     ]));
 
-    // সাপ্তাহিক ও মাসিক আলোচিত সম্পাদকীয় (প্রতিটি প্রায় ১০০–১৫০ শব্দের, ১০ মিনিট টাইপিং উপযোগী)
-    const SEED_EDITORIALS = [
-        {
-            id: "pa-wk-1",
-            source: "প্রথম আলো",
-            lang: "BN",
-            period: "সাপ্তাহিক আলোচিত",
-            date: "নভেম্বর ২০২৬",
-            title: "নগর গণপরিবহন ও যানজট নিরসনে সমন্বিত পরিকল্পনা এবং শৃঙ্খলা জরুরি",
-            text: "রাজধানীসহ বড় শহরগুলোতে কর্মদিবসে যানজট এখন প্রতিদিনের বড় ভোগান্তিতে পরিণত হয়েছে। সকালে কর্মস্থলে যাওয়া এবং সন্ধ্যায় বাড়ি ফেরার পথে ঘণ্টার পর ঘণ্টা রাস্তায় আটকে থাকায় মানুষের কর্মঘণ্টা নষ্ট হচ্ছে, বাড়ছে মানসিক চাপ ও জ্বালানি ব্যয়। ব্যক্তিগত গাড়ির ক্রমবর্ধমান চাপ কমাতে হলে মানসম্মত, নিরাপদ ও সময়নিষ্ঠ গণপরিবহন ব্যবস্থার কোনো বিকল্প নেই। বাস রুট ফ্র্যাঞ্চাইজি বা সমন্বিত কোম্পানিভিত্তিক পরিচালনা কার্যকর করা গেলে অযথা প্রতিযোগিতা ও রেষারেষি কমে আসবে। পাশাপাশি ফুটপাত দখলমুক্ত রাখা, জেব্রা ক্রসিং ও ওভারব্রিজ ব্যবহারে সচেতনতা তৈরি এবং আধুনিক ট্রাফিক সিগন্যাল ব্যবস্থা চালু করা জরুরি। দীর্ঘমেয়াদি নগর পরিকল্পনায় মেট্রোরেল, বাস র‍্যাপিড ট্রানজিট ও বিকল্প সড়ক সংযোগের মধ্যে সমন্বয় নিশ্চিত করা গেলে নগরজীবনে স্বস্তি ফিরবে এবং অর্থনীতিতে ইতিবাচক গতি তৈরি হবে।"
-        },
-        {
-            id: "ds-wk-1",
-            source: "The Daily Star",
-            lang: "EN",
-            period: "Weekly Spotlight",
-            date: "Nov 2026",
-            title: "Strengthening urban transit systems and restoring daily commuter discipline",
-            text: "Daily traffic congestion across major urban centres has become a persistent drain on productivity, public health, and household budgets. Millions of commuters lose precious hours every week sitting in gridlock, turning routine trips to offices, schools, and hospitals into exhausting ordeals. Addressing this challenge requires far more than ad-hoc enforcement; it demands a coherent transit strategy centred on reliable public buses, disciplined lanes, and safer pedestrian walkways. When route operations are consolidated and schedules become predictable, fewer commuters feel compelled to rely on private vehicles or congested alternatives. Equally important are modern traffic signals, clear road markings, and strict accountability for lane violations. Sustained investment in coordinated urban mobility will save valuable time, lower emissions, and support healthier, more dynamic cities over the coming decade."
-        },
-        {
-            id: "pa-mo-1",
-            source: "প্রথম আলো",
-            lang: "BN",
-            period: "মাসিক আলোচিত",
-            date: "নভেম্বর ২০২৬",
-            title: "শিক্ষা ও দক্ষতা উন্নয়নে ব্যবহারিক চর্চা এবং বিশ্লেষণী চিন্তার গুরুত্ব",
-            text: "বদলানো শ্রমবাজার ও প্রযুক্তিনির্ভর অর্থনীতির সাথে তাল মেলাতে হলে শিক্ষাব্যবস্থায় মুখস্থনির্ভরতা কমিয়ে ব্যবহারিক চর্চা ও বিশ্লেষণী চিন্তার ওপর জোর দিতে হবে। শ্রেণিকক্ষে পাঠ্যবইয়ের তাত্ত্বিক জ্ঞানের পাশাপাশি সমস্যা সমাধান, তথ্য যাচাই, ভাষাগত দক্ষতা এবং হাতেকলমে কাজের সুযোগ থাকলে শিক্ষার্থীরা বাস্তব জীবনের চ্যালেঞ্জ মোকাবিলায় আত্মবিশ্বাসী হয়ে ওঠে। কারিগরি ও বৃত্তিমূলক শিক্ষার মানোন্নয়ন এবং শিল্পপ্রতিষ্ঠানের সাথে শিক্ষাঙ্গনের সংযোগ বাড়ানো গেলে তরুণদের কর্মসংস্থানের পথ আরও সুগম হবে। শিক্ষক প্রশিক্ষণ, আধুনিক গবেষণাগার ও পাঠাগারের সুবিধা সম্প্রসারণও সমানভাবে গুরুত্বপূর্ণ। একটি জ্ঞানভিত্তিক ও উদ্ভাবনী সমাজ গড়ে তুলতে হলে শিক্ষার প্রতিটি স্তরে মানসম্মত পরিবেশ, নিয়মিত অনুশীলন এবং সৃজনশীলতাকে উৎসাহিত করার ধারাবাহিক উদ্যোগ অব্যাহত রাখতে হবে।"
-        },
-        {
-            id: "ds-mo-1",
-            source: "The Daily Star",
-            lang: "EN",
-            period: "Monthly Spotlight",
-            date: "Nov 2026",
-            title: "Bridging classroom education with practical skills and critical inquiry",
-            text: "Preparing young people for a rapidly shifting economy requires education systems that nurture critical thinking, clear communication, and practical problem-solving rather than passive memorisation. When students engage regularly with applied projects, digital tools, and analytical reading, they build adaptability that serves them across changing career paths. Strengthening vocational training, upgrading laboratory facilities, and expanding libraries can help narrow the gap between academic credentials and workplace readiness. Supporting teachers with continuous training and modern resources is equally vital so classrooms remain spaces of curiosity and rigour. Long-term national progress depends on cultivating graduates who can evaluate evidence thoughtfully, collaborate effectively, and contribute constructively to both local communities and wider global markets."
-        },
-        {
-            id: "pa-wk-2",
-            source: "প্রথম আলো",
-            lang: "BN",
-            period: "সাপ্তাহিক আলোচিত",
-            date: "নভেম্বর ২০২৬",
-            title: "খাদ্য নিরাপত্তা, সংরক্ষণ ব্যবস্থা ও কৃষকের ন্যায্য মূল্য নিশ্চিত করা",
-            text: "মৌসুমি আবহাওয়ার পরিবর্তন, পরিবহন ব্যয় এবং সরবরাহ শৃঙ্খলের দুর্বলতার কারণে নিত্যপ্রয়োজনীয় কৃষিপণ্যের দামে প্রায়ই ওঠানামা দেখা যায়। ফসল ওঠার মৌসুমে কৃষক ন্যায্য দাম না পেলে উৎপাদন ধরে রাখা কঠিন হয়, আবার ভোক্তাকেও বেশি দামে পণ্য কিনতে হয়। এই বৈষম্য কমাতে হলে স্থানীয় পর্যায়ে হিমাগার ও সংরক্ষণাগার বৃদ্ধি, সরাসরি কৃষক থেকে বাজারে পৌঁছানোর ব্যবস্থা এবং মধ্যস্বত্বভোগীর অযৌক্তিক হস্তক্ষেপ নিয়ন্ত্রণ করা জরুরি। জলবায়ুসহনশীল বীজ, আধুনিক সেচ ও কৃষি পরামর্শ সহজলভ্য করলে ফলন বাড়ার পাশাপাশি কৃষকের আয়ও স্থিতিশীল থাকবে। নিরাপদ ও পুষ্টিকর খাদ্য সরবরাহ নিশ্চিত করতে বাজার তদারকি, মান নিয়ন্ত্রণ এবং কৃষি বিপণন ব্যবস্থার আধুনিকায়নে সমন্বিত পদক্ষেপ নেওয়া এখন সময়ের দাবি।"
-        },
-        {
-            id: "ds-wk-2",
-            source: "The Daily Star",
-            lang: "EN",
-            period: "Weekly Spotlight",
-            date: "Nov 2026",
-            title: "Safeguarding food supply chains and fair returns for farmers",
-            text: "Unpredictable weather patterns, rising transport costs, and post-harvest losses continue to test agricultural resilience and household food budgets. When farmers face sharp price drops during harvest peaks while consumers pay elevated prices months later, inefficiencies along the supply chain are often to blame. Expanding cold storage, improving rural road links, and supporting transparent market access can help reduce spoilage and reward growers fairly. Investments in climate-resilient crop varieties, efficient water management, and timely agricultural extension services further strengthen output stability. A dependable food system requires consistent policy support, fair market competition, and practical infrastructure that protects both livelihoods in rural areas and affordability for families across the country."
-        },
-
-		{
-        id: "pa-wk-3",
-        source: "প্রথম আলো",
-        lang: "BN",
-        period: "সাপ্তাহিক আলোচিত",
-        date: "নভেম্বর ২০২৬",
-        title: "শহরের জলাবদ্ধতা ও ড্রেনেজ ব্যবস্থার স্থায়ী সমাধান প্রয়োজন",
-        text: "অসময়ের বৃষ্টি কিংবা বর্ষার শুরুতেই শহরের অনেক এলাকায় জলাবদ্ধতা নাগরিক জীবনকে স্থবির করে দেয়। সড়কে পানি জমে যাওয়ায় যাতায়াত ব্যাহত হয়, দোকানপাট ও বাসাবাড়িতে পানি ঢুকে ক্ষয়ক্ষতি বাড়ে এবং নষ্ট হয় সড়কের পিচ ও ভিত্তি। খাল ও ড্রেন নিয়মিত পরিষ্কার না করা, যত্রতত্র পলিথিন ও বর্জ্য ফেলা এবং অপরিকল্পিত নির্মাণকাজের কারণে পানি নিষ্কাশনের পথ সরু হয়ে আসছে। শুধু জরুরি পাম্প বসিয়ে সাময়িক স্বস্তি খুঁজলে সমস্যা দীর্ঘমেয়াদে মেটে না। শহরের প্রাকৃতিক খালগুলো উদ্ধার ও সংরক্ষণ, ওয়ার্ডভিত্তিক বর্জ্য ব্যবস্থাপনা জোরদার এবং নতুন ভবন নির্মাণে জলাধার ও ড্রেনেজ নিয়ম কঠোরভাবে মানা জরুরি। সমন্বিত উদ্যোগ ও নিয়মিত তদারকি থাকলে বৃষ্টির দিনেও নগরজীবন অনেকটাই স্বাভাবিক রাখা সম্ভব।"
-    },
-    {
-        id: "ds-wk-3",
-        source: "The Daily Star",
-        lang: "EN",
-        period: "Weekly Spotlight",
-        date: "Nov 2026",
-        title: "Fixing urban drainage and preventing recurring monsoon waterlogging",
-        text: "Sudden downpours and early seasonal rains repeatedly turn city streets into sluggish waterways, disrupting commutes, damaging property, and shortening road lifespan. Clogged drains, dumped plastic waste, and encroached canals steadily shrink natural outlets that rainwater needs to escape quickly. Relying solely on temporary pumps after flooding begins treats symptoms rather than root causes. Restoring interconnected waterways, enforcing practical waste collection schedules, and ensuring new developments respect drainage corridors are essential steps forward. With coordinated municipal planning, routine maintenance before peak rain, and civic participation in keeping drains clear, cities can reduce waterlogging risks and protect daily economic activity."
-    },
-    {
-        id: "pa-mo-2",
-        source: "প্রথম আলো",
-        lang: "BN",
-        period: "মাসিক আলোচিত",
-        date: "নভেম্বর ২০২৬",
-        title: "সরকারি ও বেসরকারি সেবায় ডিজিটাল স্বচ্ছতা ও দ্রুততার চর্চা",
-        text: "নাগরিক ও সেবাগ্রহীতাদের সময় বাঁচাতে এবং হয়রানি কমাতে ডিজিটাল সেবার বিস্তারে বড় সুযোগ তৈরি হয়েছে। তবে কেবল অনলাইন ফরম বা পোর্টাল চালু করলেই কাঙ্ক্ষিত সুফল আসে না; সেবা প্রক্রিয়া সহজ করা, স্পষ্ট নির্দেশনা দেওয়া এবং নির্ধারিত সময়ে কাজ সম্পন্ন করা জরুরি। অনেক ক্ষেত্রে ডিজিটাল ব্যবস্থার পাশাপাশি অপ্রয়োজনীয় কাগজপত্র বা বারবার দপ্তরে যাওয়ার বাধ্যবাধকতা থেকে যায়, যা সেবার গতি কমিয়ে দেয়। বয়স্ক, কম দক্ষ বা প্রত্যন্ত এলাকার মানুষের জন্য সহায়তা ডেস্ক ও সহজ ইন্টারফেস রাখাও প্রয়োজন। প্রযুক্তির ব্যবহার, দায়িত্বশীল কর্মী এবং নিয়মিত অভিযোগ নিষ্পত্তি ব্যবস্থা একসাথে কাজ করলে সেবার মান ও আস্থা দুটোই বাড়বে।"
-    },
-    {
-        id: "ds-mo-2",
-        source: "The Daily Star",
-        lang: "EN",
-        period: "Monthly Spotlight",
-        date: "Nov 2026",
-        title: "Making digital public services simpler, faster, and more accessible",
-        text: "Digital platforms offer a practical way to cut waiting times, reduce paperwork friction, and make routine services more transparent for citizens and small businesses. Yet launching an online portal is only the first step; workflows behind the screen must be streamlined so applications move smoothly without unnecessary delays. When digital steps still require repeated physical visits or unclear approvals, much of the convenience is lost. Accessible designs and local support points also matter for users who are less familiar with online tools or have limited connectivity. Combining simpler rules, responsive staff, and clear tracking helps build public trust and turns digital transformation into everyday relief."
-    }
-
-    ];
-
-    const EDITORIAL_RSS_FEEDS = [
-        {
-            source: "প্রথম আলো",
-            lang: "BN",
-            period: "সাপ্তাহিক লাইভ",
-            url: "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.prothomalo.com%2Ffeed%2Fopinion%2Feditorial"
-        },
-        {
-            source: "The Daily Star",
-            lang: "EN",
-            period: "Weekly Live",
-            url: "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.thedailystar.net%2Feditorial%2Frss.xml"
-	}
-		
-    ];
-
-    const EDITORIAL_CACHE_KEY = 'rah_v11_editorials_cache_v2';
     let customs = JSON.parse(localStorage.getItem('rah_v11_cust')) || [];
-    let editorials = loadCachedEditorials();
-    let currentEditorialIndex = 0;
-    let activeEditorialFilter = 'ALL';
-    let isReaderOpen = false;
-
-    let localLeaderboard = JSON.parse(localStorage.getItem('rah_v11_lb')) || [];
-    let onlineLeaderboard = [];
-    let activeLeaderboardTab = 'online';
-    let activeLangFilter = 'ALL';
+    let leaderboard = JSON.parse(localStorage.getItem('rah_v11_lb')) || [];
     let playerName = localStorage.getItem('rah_v11_player') || "Guest";
     let chars = [], timer = null, time = 0, active = false, done = false;
-    let isRecordingScore = false;
-    let lastRecordedSignature = "";
     const segmenter = new Intl.Segmenter('bn', { granularity: 'grapheme' });
 
     const bijoyMap = {
@@ -893,515 +685,49 @@
         '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯', '0': '০', '&': 'ঁ'
     };
 
-    function showToast(msg) {
-        const toast = document.getElementById('ed-toast');
-        if (!toast) return;
-        toast.textContent = msg;
-        toast.style.display = 'block';
-        clearTimeout(window._edToastTimer);
-        window._edToastTimer = setTimeout(() => {
-            toast.style.display = 'none';
-        }, 2800);
-    }
-
-    function countWords(text) {
-        return (text || '').trim().split(/\s+/).filter(Boolean).length;
-    }
-
-    // কাস্টম টেক্সটকে মোটামুটি ১০০-১৫০ শব্দের (প্রায় ১০ মিনিট টাইপিং উপযোগী) পূর্ণাঙ্গ অনুচ্ছেদে রূপান্তর
-    function buildTenMinuteEditorialParagraph(item) {
-        const baseClean = cleanTypingText(item.text || item.title || '');
-        const fallbackPool = item.lang === 'EN'
-            ? SEED_EDITORIALS.filter(e => e.lang === 'EN')
-            : SEED_EDITORIALS.filter(e => e.lang === 'BN');
-
-        let combined = baseClean;
-        for (const extra of fallbackPool) {
-            if (countWords(combined) >= 115) break;
-            if (!combined.includes(extra.text)) {
-                combined = `${combined} ${extra.text}`.trim();
-            }
-        }
-
-        const words = combined.split(/\s+/).filter(Boolean);
-        if (words.length > 155) {
-            combined = words.slice(0, 150).join(' ');
-            if (!/[।.!?]$/.test(combined)) {
-                combined += item.lang === 'EN' ? '.' : '।';
-            }
-        }
-        return cleanTypingText(combined);
-    }
-
-    function normalizeCustomList(rawList) {
-        if (!Array.isArray(rawList)) return [];
-        return rawList.map((item, idx) => {
-            if (typeof item === 'string') {
-                return {
-                    id: `cust_${idx}_${item.slice(0, 12)}`,
-                    title: `কাস্টম #${idx + 1}`,
-                    text: item,
-                    lang: /[\u0980-\u09FF]/.test(item) ? 'BN' : 'EN',
-                    source: 'Custom'
-                };
-            }
-            return {
-                id: item.id || `cust_${idx}`,
-                title: item.title || `কাস্টম #${idx + 1}`,
-                text: item.text || '',
-                lang: item.lang || (/[\u0980-\u09FF]/.test(item.text || '') ? 'BN' : 'EN'),
-                source: item.source || 'Custom'
-            };
-        }).filter(item => item.text && item.text.trim().length > 0);
-    }
-
-    customs = normalizeCustomList(customs);
-
-    function persistCustoms() {
-        localStorage.setItem('rah_v11_cust', JSON.stringify(customs));
-    }
-
-    function cleanTypingText(rawHtml) {
-        const div = document.createElement('div');
-        div.innerHTML = rawHtml || '';
-        return (div.textContent || div.innerText || '')
-            .replace(/[\r\n]+/g, ' ')
-            .replace(/\s+/g, ' ')
-            .trim();
-    }
-
-    function loadCachedEditorials() {
-        try {
-            const parsed = JSON.parse(localStorage.getItem(EDITORIAL_CACHE_KEY));
-            if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
-                return parsed.items;
-            }
-        } catch (e) {}
-        return [...SEED_EDITORIALS];
-    }
-
-    function saveCachedEditorials(items) {
-        try {
-            localStorage.setItem(EDITORIAL_CACHE_KEY, JSON.stringify({
-                updatedAt: Date.now(),
-                items: items.slice(0, 40)
-            }));
-        } catch (e) {}
-    }
-
-    async function syncEditorials(showFeedback = false) {
-        if (!navigator.onLine) {
-            if (showFeedback) showToast('অফলাইন মোড: সংরক্ষিত সাপ্তাহিক/মাসিক সম্পাদকীয় দেখানো হচ্ছে।');
-            renderEditorialPanel();
-            return;
-        }
-
-        const collected = [];
-        for (const feed of EDITORIAL_RSS_FEEDS) {
-            try {
-                const resp = await fetch(feed.url);
-                if (!resp.ok) continue;
-                const data = await resp.json();
-                if (data.status === 'ok' && Array.isArray(data.items)) {
-                    data.items.slice(0, 8).forEach((entry, idx) => {
-                        const cleanTitle = cleanTypingText(entry.title || 'Editorial');
-                        const rawBody = cleanTypingText(entry.content || entry.description || cleanTitle);
-                        const fullParagraph = buildTenMinuteEditorialParagraph({
-                            lang: feed.lang,
-                            title: cleanTitle,
-                            text: rawBody.length >= 35 ? rawBody : `${cleanTitle}. ${rawBody}`
-                        });
-
-                        collected.push({
-                            id: `live_${feed.lang}_${idx}_${cleanTitle.slice(0, 16)}`,
-                            source: feed.source,
-                            lang: feed.lang,
-                            period: feed.period,
-                            date: entry.pubDate ? new Date(entry.pubDate).toLocaleDateString(feed.lang === 'BN' ? 'bn-BD' : 'en-US') : '',
-                            title: cleanTitle,
-                            text: fullParagraph
-                        });
-                    });
-                }
-            } catch (e) {}
-        }
-
-        if (collected.length > 0) {
-            const merged = [...collected, ...SEED_EDITORIALS];
-            const unique = [];
-            const seen = new Set();
-            for (const item of merged) {
-                const key = `${item.lang}|${item.title}`;
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    unique.push(item);
-                }
-            }
-            editorials = unique.slice(0, 30);
-            currentEditorialIndex = 0;
-            saveCachedEditorials(editorials);
-            renderEditorialPanel();
-            renderEditorialModalList();
-            if (showFeedback) showToast('সর্বশেষ লাইভ সম্পাদকীয় আপডেট হয়েছে!');
-        } else if (showFeedback) {
-            showToast('লাইভ ফিড পাওয়া যায়নি; আলোচিত সম্পাদকীয় তালিকা সক্রিয় আছে।');
-        }
-    }
-
-    function getFilteredEditorials() {
-        if (activeEditorialFilter === 'ALL') return editorials;
-        return editorials.filter(item => item.lang === activeEditorialFilter);
-    }
-
-    function renderEditorialPanel() {
-        const list = getFilteredEditorials();
-        const badgeEl = document.getElementById('ed-panel-badge');
-        const metaEl = document.getElementById('ed-panel-meta');
-        const headlineEl = document.getElementById('ed-panel-headline');
-        const readerBodyEl = document.getElementById('editorial-reader-body');
-        const readerCountEl = document.getElementById('editorial-reader-count');
-
-        if (!list.length) {
-            if (headlineEl) headlineEl.textContent = 'কোনো সম্পাদকীয় পাওয়া যায়নি';
-            return;
-        }
-
-        currentEditorialIndex = ((currentEditorialIndex % list.length) + list.length) % list.length;
-        const item = list[currentEditorialIndex];
-        const wordTotal = countWords(item.text);
-
-        if (badgeEl) {
-            badgeEl.textContent = `${item.source} • ${item.lang}`;
-            badgeEl.className = `ed-source-badge ${item.lang === 'BN' ? 'bn' : 'en'}`;
-        }
-        if (metaEl) {
-            metaEl.textContent = `${currentEditorialIndex + 1}/${list.length} • ${item.period || ''} • ~${wordTotal} শব্দ (১০ মি. অনুশীলন)`;
-        }
-        if (headlineEl) {
-            headlineEl.textContent = item.title;
-            headlineEl.dir = item.lang === 'BN' ? 'auto' : 'ltr';
-        }
-        if (readerBodyEl) {
-            readerBodyEl.textContent = item.text;
-            readerBodyEl.dir = item.lang === 'BN' ? 'auto' : 'ltr';
-        }
-        if (readerCountEl) {
-            readerCountEl.textContent = `মোট শব্দ: ~${wordTotal} শব্দ | সূত্র: ${item.source} (${item.date || item.period || ''})`;
-        }
-    }
-
-    function toggleEditorialReader(forceState) {
-        const box = document.getElementById('editorial-reader-box');
-        const btn = document.getElementById('ed-read-toggle-btn');
-        if (!box) return;
-        isReaderOpen = typeof forceState === 'boolean' ? forceState : !isReaderOpen;
-        box.classList.toggle('open', isReaderOpen);
-        if (btn) {
-            btn.textContent = isReaderOpen ? '▲ বন্ধ করুন' : '📖 সম্পাদকীয় পড়ুন';
-        }
-    }
-
-    function stepEditorial(delta) {
-        const list = getFilteredEditorials();
-        if (!list.length) return;
-        currentEditorialIndex = (currentEditorialIndex + delta + list.length) % list.length;
-        renderEditorialPanel();
-    }
-
-    function addEditorialItemToCustom(item, switchAndStart = false) {
-        if (!item) return;
-        const longParagraph = buildTenMinuteEditorialParagraph(item);
-        const labelTitle = `${item.source} (${item.period || item.lang}): ${item.title}`;
-
-        const exists = customs.some(c => c.text === longParagraph);
-        if (!exists) {
-            customs.unshift({
-                id: `ed_custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-                title: labelTitle,
-                text: longParagraph,
-                lang: item.lang || 'BN',
-                source: item.source || 'Editorial'
-            });
-            persistCustoms();
-            renderC();
-        }
-
-        if (switchAndStart) {
-            const langSel = document.getElementById('lang');
-            const modeSel = document.getElementById('mode');
-            const lessonSel = document.getElementById('lesson-sel');
-
-            if (langSel) langSel.value = (item.lang === 'EN') ? 'en' : 'bn';
-            if (modeSel) modeSel.value = 'custom';
-            initApp();
-
-            const targetIdx = customs.findIndex(c => c.text === longParagraph);
-            if (lessonSel && targetIdx >= 0) {
-                lessonSel.value = String(targetIdx);
-                loadLesson();
-            }
-            closeEditorialModal();
-            showToast(`কাস্টমে ~${countWords(longParagraph)} শব্দের সম্পাদকীয় যুক্ত হয়েছে!`);
-            if (input) input.focus();
-        } else {
-            showToast(`কাস্টম তালিকায় ~${countWords(longParagraph)} শব্দের টেক্সট যুক্ত হয়েছে!`);
-        }
-    }
-
-    function addCurrentEditorialToCustom(switchAndStart = true) {
-        const list = getFilteredEditorials();
-        if (!list.length) return;
-        addEditorialItemToCustom(list[currentEditorialIndex], switchAndStart);
-    }
-
-    function openEditorialModal() {
-        const modalEl = document.getElementById('editorial-modal');
-        renderEditorialModalList();
-        if (modalEl) modalEl.style.display = 'flex';
-    }
-
-    function closeEditorialModal() {
-        const modalEl = document.getElementById('editorial-modal');
-        if (modalEl) modalEl.style.display = 'none';
-    }
-
-    function setEditorialFilter(code) {
-        activeEditorialFilter = code;
-        currentEditorialIndex = 0;
-        ['ALL', 'BN', 'EN'].forEach(k => {
-            const btn = document.getElementById(`ed-filter-${k.toLowerCase()}`);
-            if (btn) btn.classList.toggle('active', k === code);
-        });
-        renderEditorialPanel();
-        renderEditorialModalList();
-    }
-
-    function renderEditorialModalList() {
-        const box = document.getElementById('editorial-list-box');
-        if (!box) return;
-        const list = getFilteredEditorials();
-
-        if (!list.length) {
-            box.innerHTML = '<p>এই ফিল্টারে কোনো সম্পাদকীয় নেই।</p>';
-            return;
-        }
-
-        box.innerHTML = '';
-        list.forEach((item, idx) => {
-            const fullPara = buildTenMinuteEditorialParagraph(item);
-            const wc = countWords(fullPara);
-
-            const card = document.createElement('div');
-            card.className = 'ed-item-card';
-
-            const infoDiv = document.createElement('div');
-            const badge = document.createElement('span');
-            badge.className = `ed-source-badge ${item.lang === 'BN' ? 'bn' : 'en'}`;
-            badge.textContent = `${item.source} • ${item.period || ''} • ~${wc} শব্দ`;
-
-            const h4 = document.createElement('h4');
-            h4.className = 'ed-item-title';
-            h4.dir = item.lang === 'BN' ? 'auto' : 'ltr';
-            h4.textContent = item.title;
-
-            const p = document.createElement('p');
-            p.className = 'ed-item-preview';
-            p.dir = item.lang === 'BN' ? 'auto' : 'ltr';
-            p.textContent = fullPara;
-
-            infoDiv.appendChild(badge);
-            infoDiv.appendChild(h4);
-            infoDiv.appendChild(p);
-
-            const actionsDiv = document.createElement('div');
-            actionsDiv.className = 'ed-item-actions';
-
-            const focusBtn = document.createElement('button');
-            focusBtn.type = 'button';
-            focusBtn.className = 'ed-btn read-btn';
-            focusBtn.textContent = 'প্যানেলে পড়ুন';
-            focusBtn.addEventListener('click', () => {
-                currentEditorialIndex = idx;
-                renderEditorialPanel();
-                toggleEditorialReader(true);
-                closeEditorialModal();
-            });
-
-            const addBtn = document.createElement('button');
-            addBtn.type = 'button';
-            addBtn.className = 'ed-btn add-btn';
-            addBtn.textContent = '+ কাস্টমে অ্যাড';
-            addBtn.addEventListener('click', () => addEditorialItemToCustom(item, false));
-
-            const practiceBtn = document.createElement('button');
-            practiceBtn.type = 'button';
-            practiceBtn.className = 'ed-btn';
-            practiceBtn.textContent = 'অ্যাড ও টাইপ';
-            practiceBtn.addEventListener('click', () => addEditorialItemToCustom(item, true));
-
-            actionsDiv.appendChild(focusBtn);
-            actionsDiv.appendChild(addBtn);
-            actionsDiv.appendChild(practiceBtn);
-
-            card.appendChild(infoDiv);
-            card.appendChild(actionsDiv);
-            box.appendChild(card);
-        });
-    }
-
     function savePlayerName(v) {
         playerName = (v || "").trim() || "Guest";
         localStorage.setItem('rah_v11_player', playerName);
     }
 
-    function getCleanDbUrl() {
-        return (FIREBASE_DB_URL || "").trim().replace(/\/+$/, "");
+    function recordScore(wpmVal, accVal, wordCountVal, timeStrVal) {
+        const numericWpm = parseInt(wpmVal, 10) || 0;
+        const numericAcc = parseInt(accVal, 10) || 0;
+        const langVal = document.getElementById('lang').value.toUpperCase();
+        const modeVal = document.getElementById('mode').value;
+
+        leaderboard.push({
+            name: playerName,
+            wpm: numericWpm,
+            acc: numericAcc,
+            words: wordCountVal,
+            timeStr: timeStrVal,
+            lang: langVal,
+            mode: modeVal,
+            date: new Date().toLocaleDateString('bn-BD')
+        });
+
+        leaderboard.sort((a, b) => (b.wpm - a.wpm) || (b.acc - a.acc));
+        leaderboard = leaderboard.slice(0, 20);
+        localStorage.setItem('rah_v11_lb', JSON.stringify(leaderboard));
     }
 
-    function sortAndTrimScores(list) {
-        const seen = new Set();
-        return [...list]
-            .filter(item => {
-                if (!item || typeof item.wpm !== "number") return false;
-                const key = `${item.name || "Guest"}|${item.wpm}|${item.acc}|${item.words}|${item.lang}|${item.mode}|${Math.floor((item.timestamp || 0) / 5000)}`;
-                if (seen.has(key)) return false;
-                seen.add(key);
-                return true;
-            })
-            .sort((a, b) => (b.wpm - a.wpm) || (b.acc - a.acc) || ((b.timestamp || 0) - (a.timestamp || 0)))
-            .slice(0, 30);
-    }
-
-    function getFilteredScores(items) {
-        if (activeLangFilter === 'ALL') return items;
-        return items.filter(item => (item.lang || "").toUpperCase() === activeLangFilter);
-    }
-
-    async function recordScore(wpmVal, accVal, wordCountVal, timeStrVal) {
-        if (isRecordingScore) return;
-        isRecordingScore = true;
-
-        try {
-            const numericWpm = parseInt(wpmVal, 10) || 0;
-            const numericAcc = parseInt(accVal, 10) || 0;
-            const langVal = document.getElementById('lang').value.toUpperCase();
-            const modeVal = document.getElementById('mode').value;
-            const lessonIdx = document.getElementById('lesson-sel').value;
-            const syncEl = document.getElementById('sync-status');
-
-            const signature = `${playerName}|${numericWpm}|${numericAcc}|${wordCountVal}|${langVal}|${modeVal}|${lessonIdx}`;
-            if (signature === lastRecordedSignature) {
-                if (syncEl) syncEl.innerText = "এই সেটের স্কোর ইতিমধ্যে একবার রেকর্ড করা হয়েছে।";
-                return;
-            }
-            lastRecordedSignature = signature;
-
-            const entry = {
-                name: playerName,
-                wpm: numericWpm,
-                acc: numericAcc,
-                words: wordCountVal,
-                timeStr: timeStrVal,
-                lang: langVal,
-                mode: modeVal,
-                date: new Date().toLocaleDateString('bn-BD'),
-                timestamp: Date.now()
-            };
-
-            localLeaderboard.push(entry);
-            localLeaderboard = sortAndTrimScores(localLeaderboard);
-            localStorage.setItem('rah_v11_lb', JSON.stringify(localLeaderboard));
-
-            const dbUrl = getCleanDbUrl();
-            if (!dbUrl) {
-                if (syncEl) syncEl.innerText = "লোকাল লিডারবোর্ডে ১টি স্কোর সংরক্ষিত হয়েছে।";
-                return;
-            }
-
-            if (!navigator.onLine) {
-                if (syncEl) syncEl.innerText = "অফলাইন: লোকাল লিডারবোর্ডে ১টি স্কোর সংরক্ষিত হয়েছে।";
-                return;
-            }
-
-            if (syncEl) syncEl.innerText = "অনলাইন লিডারবোর্ডে ১টি স্কোর পাঠানো হচ্ছে...";
-
-            const res = await fetch(`${dbUrl}/leaderboard.json`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(entry)
-            });
-            if (!res.ok) throw new Error("Failed to post score");
-
-            await fetchOnlineLeaderboard();
-            if (syncEl) syncEl.innerText = "✅ অনলাইন লিডারবোর্ডে ১টি স্কোর যুক্ত হয়েছে!";
-        } catch (err) {
-            const syncEl = document.getElementById('sync-status');
-            if (syncEl) syncEl.innerText = "⚠️ অনলাইনে পাঠানো যায়নি; লোকাল লিডারবোর্ডে সংরক্ষিত আছে।";
-        } finally {
-            isRecordingScore = false;
-        }
-    }
-
-    async function fetchOnlineLeaderboard() {
-        const noteEl = document.getElementById('leaderboard-note');
-        const dbUrl = getCleanDbUrl();
-
-        if (!dbUrl) {
-            onlineLeaderboard = [];
-            if (activeLeaderboardTab === 'online') {
-                renderLeaderboardTable(getFilteredScores(onlineLeaderboard));
-                if (noteEl) noteEl.innerText = "ডাটাবেস লিংক পাওয়া যায়নি।";
-            }
-            return;
-        }
-
-        if (!navigator.onLine) {
-            if (activeLeaderboardTab === 'online') {
-                renderLeaderboardTable(getFilteredScores(onlineLeaderboard));
-                if (noteEl) noteEl.innerText = "ইন্টারনেট সংযোগ নেই। 'লোকাল' ট্যাবে আপনার স্কোর দেখুন।";
-            }
-            return;
-        }
-
-        if (activeLeaderboardTab === 'online' && noteEl) {
-            noteEl.innerText = "অনলাইন লিডারবোর্ড লোড হচ্ছে...";
-        }
-
-        try {
-            const res = await fetch(`${dbUrl}/leaderboard.json`);
-            if (!res.ok) throw new Error("Network response was not ok");
-            const data = await res.json();
-            const parsed = data ? Object.values(data) : [];
-            onlineLeaderboard = sortAndTrimScores(parsed);
-
-            if (activeLeaderboardTab === 'online') {
-                renderLeaderboardTable(getFilteredScores(onlineLeaderboard));
-                if (noteEl) noteEl.innerText = "লাইভ অনলাইন লিডারবোর্ড আপডেটেড।";
-            }
-        } catch (err) {
-            if (activeLeaderboardTab === 'online') {
-                renderLeaderboardTable(getFilteredScores(onlineLeaderboard));
-                if (noteEl) noteEl.innerText = "অনলাইন ডাটাবেস থেকে তথ্য আনা যায়নি। Realtime Database Rules যাচাই করুন।";
-            }
-        }
-    }
-
-    function renderLeaderboardTable(items) {
+    function renderLeaderboard() {
         const box = document.getElementById('leaderboard-content');
         if (!box) return;
 
-        if (!items || !items.length) {
-            box.innerHTML = `<p style="margin:15px 0;">এই ফিল্টারে এখনো কোনো স্কোর পাওয়া যায়নি।</p>`;
+        if (!leaderboard.length) {
+            box.innerHTML = `<p style="margin:15px 0;">এখনো কোনো স্কোর সংরক্ষিত হয়নি। একটি টাইপিং সেট শেষ করলে স্কোর এখানে যুক্ত হবে।</p>`;
             return;
         }
 
-        const rows = items.map((item, idx) => `
+        const rows = leaderboard.map((item, idx) => `
             <tr>
                 <td><b>#${idx + 1}</b></td>
-                <td>${item.name || "Guest"}</td>
+                <td>${item.name}</td>
                 <td><b>${item.wpm}</b> WPM</td>
                 <td>${item.acc}%</td>
-                <td>${item.lang || ""} (${item.mode || ""})</td>
+                <td>${item.lang} (${item.mode})</td>
             </tr>
         `).join('');
 
@@ -1421,48 +747,10 @@
         `;
     }
 
-    function setLeaderboardLangFilter(langCode) {
-        activeLangFilter = langCode;
-        ['ALL', 'BN', 'EN'].forEach(code => {
-            const btn = document.getElementById(`lang-filter-${code.toLowerCase()}`);
-            if (btn) {
-                btn.classList.toggle('active', code === langCode);
-            }
-        });
-
-        const sourceList = activeLeaderboardTab === 'online' ? onlineLeaderboard : localLeaderboard;
-        renderLeaderboardTable(getFilteredScores(sourceList));
-    }
-
-    function switchLeaderboardTab(tabName) {
-        activeLeaderboardTab = tabName;
-        const onlineBtn = document.getElementById('tab-online');
-        const localBtn = document.getElementById('tab-local');
-        const refreshBtn = document.getElementById('refreshLbBtn');
-        const clearLocalBtn = document.getElementById('clearLocalLbBtn');
-        const noteEl = document.getElementById('leaderboard-note');
-
-        if (tabName === 'online') {
-            onlineBtn.classList.add('active');
-            localBtn.classList.remove('active');
-            if (refreshBtn) refreshBtn.style.display = "inline-block";
-            if (clearLocalBtn) clearLocalBtn.style.display = "none";
-            renderLeaderboardTable(getFilteredScores(onlineLeaderboard));
-            fetchOnlineLeaderboard();
-        } else {
-            localBtn.classList.add('active');
-            onlineBtn.classList.remove('active');
-            if (refreshBtn) refreshBtn.style.display = "none";
-            if (clearLocalBtn) clearLocalBtn.style.display = "inline-block";
-            renderLeaderboardTable(getFilteredScores(localLeaderboard));
-            if (noteEl) noteEl.innerText = "এই ডিভাইসে সংরক্ষিত লোকাল স্কোর।";
-        }
-    }
-
     function openLeaderboard() {
+        renderLeaderboard();
         const lbModal = document.getElementById('leaderboard-modal');
         if (lbModal) lbModal.style.display = "flex";
-        switchLeaderboardTab(activeLeaderboardTab);
     }
 
     function closeLeaderboard() {
@@ -1470,12 +758,10 @@
         if (lbModal) lbModal.style.display = "none";
     }
 
-    function clearLocalLeaderboard() {
-        localLeaderboard = [];
+    function clearLeaderboard() {
+        leaderboard = [];
         localStorage.removeItem('rah_v11_lb');
-        if (activeLeaderboardTab === 'local') {
-            renderLeaderboardTable(getFilteredScores(localLeaderboard));
-        }
+        renderLeaderboard();
     }
 
     function initApp() {
@@ -1497,20 +783,7 @@
                 pool.push({ n: `Set: ${Math.floor(i/10) + 1}`, t: src.slice(i, i + 10).join(' '), m: "" });
             }
         } else if (mode === 'custom') {
-    pool = customs.map((c, i) => ({
-        n: `${i + 1}. ${(c.text || c.title || '').slice(0, 40)}...`,
-        t: c.text,
-        m: `${c.source || 'Custom'} • ~${countWords(c.text)} শব্দ`
-    }));
-            if (!pool.length) {
-                pool = [{
-                    n: "কাস্টম লেসন নেই",
-                    t: lang === 'bn'
-                        ? "নিচের সম্পাদকীয় প্যানেল বা তালিকা থেকে যেকোনো সম্পাদকীয় সিলেক্ট করে কাস্টমে যোগ করুন অথবা সেটিংস থেকে নিজের টেক্সট সেভ করুন।"
-                        : "Select any editorial from the panel or list below to add to Custom, or save your own text from Settings.",
-                    m: ""
-                }];
-            }
+            pool = customs.map((c, i) => ({ n: `Saved-${i+1}`, t: c, m: "" }));
         }
 
         window.activePool = pool;
@@ -1536,7 +809,7 @@
 
         if (window.activePool && window.activePool[idx]) {
             const data = window.activePool[idx];
-            document.getElementById('meaning-display').innerText = data.m ? `${data.m}` : "";
+            document.getElementById('meaning-display').innerText = data.m ? `অর্থ: ${data.m}` : "";
             chars = Array.from(segmenter.segment(data.t)).map(s => s.segment);
             document.getElementById('display-text').innerHTML = chars.map((c, i) => `<span id="s-${i}" class="char">${c}</span>`).join('');
             resetApp();
@@ -1570,7 +843,7 @@
             }
             e.preventDefault();
             if (done) nextL();
-            else if (input.value.length >= chars.length && !done) finish();
+            else if (input.value.length >= chars.length) finish();
             return;
         }
 
@@ -1757,11 +1030,7 @@
         }
 
         if (typed.length > 0) {
-            if (!isPaperMode) {
-                document.getElementById('st-acc').innerText = Math.round((correct / typed.length) * 100) + "%";
-            } else {
-                document.getElementById('st-acc').innerText = "∞";
-            }
+            document.getElementById('st-acc').innerText = Math.round((correct / typed.length) * 100) + "%";
             document.getElementById('st-wrong').innerText = Math.floor(typedRaw.length / 5);
         }
 
@@ -1776,7 +1045,6 @@
     }
 
     function finish() {
-        if (done) return;
         done = true;
         active = false;
         clearInterval(timer);
@@ -1840,7 +1108,6 @@
         active = false;
         done = false;
         wrongCount = 0;
-        lastRecordedSignature = "";
         input.value = "";
         state.pendingKar = "";
         state.gPressed = false;
@@ -1852,48 +1119,23 @@
     }
 
     function saveC() {
-        const raw = document.getElementById('c-in').value.trim();
-        if (raw) {
-            const clean = cleanTypingText(raw);
-            customs.unshift({
-                id: `cust_${Date.now()}`,
-                title: clean.slice(0, 32),
-                text: clean,
-                lang: /[\u0980-\u09FF]/.test(clean) ? 'BN' : 'EN',
-                source: 'Custom'
-            });
-            persistCustoms();
+        const v = document.getElementById('c-in').value.trim();
+        if (v) {
+            customs.push(v);
+            localStorage.setItem('rah_v11_cust', JSON.stringify(customs));
             document.getElementById('c-in').value = "";
             renderC();
             initApp();
-            showToast('কাস্টম প্যারাগ্রাফ সেভ হয়েছে!');
         }
     }
 
     function renderC() {
-        document.getElementById('c-list').innerHTML = customs.map((x, i) => {
-            const label = (x.title || x.text || '').slice(0, 22);
-            return `<div style="font-size:11px; background:rgba(0,0,0,0.05); padding:6px; margin-top:5px; border-radius:4px; display:flex; justify-content:space-between; gap:6px;"><span style="cursor:pointer;" onclick="selectCustomLesson(${i})">${label}...</span><b style="color:red; cursor:pointer;" onclick="delC(${i})">মুছুন</b></div>`;
-        }).join('');
-    }
-
-    function selectCustomLesson(i) {
-        const item = customs[i];
-        if (!item) return;
-        document.getElementById('lang').value = item.lang === 'EN' ? 'en' : 'bn';
-        document.getElementById('mode').value = 'custom';
-        initApp();
-        const sel = document.getElementById('lesson-sel');
-        if (sel && sel.options[i]) {
-            sel.value = String(i);
-            loadLesson();
-        }
-        toggleSidebar();
+        document.getElementById('c-list').innerHTML = customs.map((x, i) => `<div style="font-size:11px; background:rgba(0,0,0,0.05); padding:6px; margin-top:5px; border-radius:4px; display:flex; justify-content:space-between;"><span>${x.slice(0, 20)}...</span><b style="color:red; cursor:pointer;" onclick="delC(${i})">মুছুন</b></div>`).join('');
     }
 
     function delC(i) {
         customs.splice(i, 1);
-        persistCustoms();
+        localStorage.setItem('rah_v11_cust', JSON.stringify(customs));
         renderC();
         initApp();
     }
@@ -1929,13 +1171,6 @@
             return;
         }
 
-        const edModal = document.getElementById('editorial-modal');
-        if (edModal && edModal.style.display === "flex" && e.key === 'Escape') {
-            e.preventDefault();
-            closeEditorialModal();
-            return;
-        }
-
         const lbModal = document.getElementById('leaderboard-modal');
         if (lbModal && lbModal.style.display === "flex" && e.key === 'Escape') {
             e.preventDefault();
@@ -1957,7 +1192,6 @@
         input.value = "";
         done = false;
         active = false;
-        lastRecordedSignature = "";
         clearInterval(timer);
         time = 0;
         state.gPressed = false;
@@ -2056,10 +1290,6 @@
         if (lbModal && lbModal.style.display === "flex" && e.target === lbModal) {
             lbModal.style.display = "none";
         }
-        const edModal = document.getElementById('editorial-modal');
-        if (edModal && edModal.style.display === "flex" && e.target === edModal) {
-            edModal.style.display = "none";
-        }
     });
 
     window.addEventListener('load', () => {
@@ -2069,76 +1299,9 @@
         }
         renderC();
         initApp();
-        renderEditorialPanel();
-        syncEditorials(false);
-        fetchOnlineLeaderboard();
     });
 </script>
 
 <script src="./app.js" defer></script>
-
-<script>
-(() => {
-  // ১. Service Worker রেজিস্টার করা (অফলাইনে চালানোর জন্য সবচেয়ে জরুরি)
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { scope: './' })
-        .then((reg) => {
-          if (reg.waiting) {
-            reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-          }
-        })
-        .catch((err) => console.error('SW register failed:', err));
-    });
-  }
-
-  // ২. PWA ইনস্টল বাটন লজিক
-  const bar = document.getElementById('pwaBar');
-  const btn = document.getElementById('installButton');
-  if (!bar || !btn) return;
-
-  let promptEvt = null;
-  const isStandalone = () =>
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.matchMedia('(display-mode: fullscreen)').matches ||
-    window.navigator.standalone === true;
-
-  const hideBar = () => {
-    bar.hidden = true;
-    bar.style.display = 'none';
-  };
-
-  if (isStandalone()) return hideBar();
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    promptEvt = e;
-    bar.hidden = false;
-    bar.style.display = 'flex';
-    btn.hidden = false;
-    btn.disabled = false;
-    btn.style.display = 'inline-block';
-  });
-
-  btn.addEventListener('click', async () => {
-    if (!promptEvt) return;
-    const ev = promptEvt;
-    promptEvt = null;
-    btn.disabled = true;
-    try {
-      await ev.prompt();
-      const res = await ev.userChoice;
-      if (res && res.outcome === 'accepted') hideBar();
-      else btn.disabled = false;
-    } catch (_) {
-      btn.disabled = false;
-    }
-  });
-
-  window.addEventListener('appinstalled', hideBar);
-})();
-</script>
-
-	
 </body>
 </html>
