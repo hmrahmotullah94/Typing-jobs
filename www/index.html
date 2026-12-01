@@ -343,7 +343,6 @@
         <div class="sub-branding">DEVELOPED🛠️ BY RAHMOTULLAH, CST-6,RU👉<a href="https://www.facebook.com/rahmotullah.ru.bd" target="_blank" rel="noopener noreferrer" aria-label="ফেসবুক প্রোফাইল"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.25 10.44 22v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.09 0 2.23.2 2.23.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56v1.9h2.78l-.44 2.91h-2.34V22C18.34 21.25 22 17.08 22 12.06Z"/></svg></a></div>
     </div>
 
-    <!-- সময় ও স্পিড বক্সের ঠিক নিচে ফিক্সড পজিশনে সম্পাদকীয় প্যানেল -->
     <section id="editorial-panel" class="editorial-panel" aria-label="সম্পাদকীয় নোটিশ ও পাঠক প্যানেল">
         <div class="editorial-top-row">
             <div class="editorial-headline-wrap">
@@ -1651,20 +1650,8 @@
     }
 
     // ==========================================
-    // ZipForge APK & Hardware Keyboard Fixed Logic
+    // Hardware & Virtual Keyboard Bijoy Keydown Logic
     // ==========================================
-
-    // ১. Android WebView-তে ফিজিক্যাল কিবোর্ডের ডিফল্ট ল্যাটিন ইনপুট ব্লক করা
-    input.addEventListener('beforeinput', function(e) {
-        const currentLang = document.getElementById('lang').value;
-        if (currentLang === 'bn' && isBijoyActive) {
-            if (e.inputType === 'insertText' && e.data) {
-                e.preventDefault();
-            }
-        }
-    });
-
-    // ২. Keydown ইন্টারসেপ্টর ও বিজয় ম্যাপিং
     input.addEventListener('keydown', function(e) {
         if (e.altKey && (e.key === 'c' || e.key === 'C' || e.code === 'KeyC' || e.key === 'ছ')) {
             e.preventDefault();
