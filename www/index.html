@@ -1653,6 +1653,18 @@
     // Hardware & Virtual Keyboard Bijoy Keydown Logic
     // ==========================================
     input.addEventListener('keydown', function(e) {
+
+
+    const debugInfo = `key="${e.key}" | code="${e.code}" | keyCode=${e.keyCode} | shift=${e.shiftKey}`;
+    console.log('KB_DEBUG:', debugInfo);
+    const mDisplay = document.getElementById('meaning-display');
+    if (mDisplay) {
+        mDisplay.innerText = debugInfo;
+    }
+
+    // এরপর আপনার আগের সব keydown কোড যথারীতি থাকবে...
+
+    
         if (e.altKey && (e.key === 'c' || e.key === 'C' || e.code === 'KeyC' || e.key === 'ছ')) {
             e.preventDefault();
             if (!done) {
