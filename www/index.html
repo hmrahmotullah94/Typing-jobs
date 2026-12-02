@@ -121,6 +121,7 @@
         .ed-btn.add-btn { background: #0d9488; color: #ffffff; }
         .ed-btn.list-btn { background: #475569; color: #ffffff; }
         .ed-btn.live-btn { background: #15803d; color: #ffffff; }
+        .ed-btn.del-btn { background: #dc2626; color: #ffffff; }
 
         .editorial-reader-box {
             display: none;
@@ -206,7 +207,7 @@
             .stat-box { padding: 8px 4px; font-size: 13px; }
             .stat-box span { font-size: 16px; }
             .ed-item-card { flex-direction: column; }
-            .ed-item-actions { flex-direction: row; width: 100%; }
+            .ed-item-actions { flex-direction: row; width: 100%; flex-wrap: wrap; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
@@ -263,6 +264,7 @@
         <div id="editorial-list-box" class="ed-list-box"></div>
         <div class="lb-btn-row" style="margin-top:14px;">
             <button type="button" class="lb-open-btn" style="background:#00897b;" onclick="syncEditorials(true)">🔄 লাইভ আপডেট আনুন</button>
+            <button type="button" class="lb-open-btn" style="background:#c62828;" onclick="resetEditorialsToDefault()">♻️ ডিফল্ট রিসেট</button>
             <button type="button" class="lb-open-btn" style="background:#546e7a;" onclick="closeEditorialModal()">বন্ধ করুন</button>
         </div>
     </div>
@@ -361,6 +363,7 @@
                 <button type="button" class="ed-btn" onclick="stepEditorial(1)" title="পরের সম্পাদকীয়">পরের ›</button>
                 <button type="button" class="ed-btn live-btn" onclick="syncEditorials(true)" title="লাইভ সম্পাদকীয় আপডেট আনুন">🔄 লাইভ</button>
                 <button type="button" class="ed-btn add-btn" onclick="addCurrentEditorialToCustom(true)">+ কাস্টমে যোগ</button>
+                <button type="button" class="ed-btn del-btn" onclick="deleteCurrentEditorial()" title="বর্তমান সম্পাদকীয় বা সংবাদটি মুছে ফেলুন">🗑️ ডিলিট</button>
             </div>
         </div>
 
@@ -368,7 +371,10 @@
             <div id="editorial-reader-body"></div>
             <div class="editorial-reader-footer">
                 <span id="editorial-reader-count"></span>
-                <button type="button" class="ed-btn add-btn" onclick="addCurrentEditorialToCustom(true)">এই সম্পাদকীয় কাস্টমে যুক্ত করে টাইপ করুন</button>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="ed-btn add-btn" onclick="addCurrentEditorialToCustom(true)">এই সম্পাদকীয় কাস্টমে যুক্ত করে টাইপ করুন</button>
+                    <button type="button" class="ed-btn del-btn" onclick="deleteCurrentEditorial()">🗑️ ডিলিট করুন</button>
+                </div>
             </div>
         </div>
     </section>
@@ -960,7 +966,7 @@
     function loadCachedEditorials() {
         try {
             const parsed = JSON.parse(localStorage.getItem(EDITORIAL_CACHE_KEY));
-            if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+            if (parsed && Array.isArray(parsed.items)) {
                 return parsed.items;
             }
         } catch (e) {}
@@ -974,6 +980,53 @@
                 items: items.slice(0, 60)
             }));
         } catch (e) {}
+    }
+
+    function deleteEditorialItem(targetItem) {
+        if (!targetItem) return;
+        const targetKey = `${targetItem.lang || ''}|${(targetItem.title || '').trim()}`;
+        const prevLen = editorials.length;
+
+        editorials = editorials.filter(item => {
+            if (targetItem.id && item.id === targetItem.id) return false;
+            const k = `${item.lang || ''}|${(item.title || '').trim()}`;
+            return k !== targetKey;
+        });
+
+        if (editorials.length === prevLen && prevLen > 0) {
+            const idxInAll = editorials.indexOf(targetItem);
+            if (idxInAll >= 0) editorials.splice(idxInAll, 1);
+        }
+
+        saveCachedEditorials(editorials);
+
+        const filtered = getFilteredEditorials();
+        if (currentEditorialIndex >= filtered.length) {
+            currentEditorialIndex = Math.max(0, filtered.length - 1);
+        }
+
+        renderEditorialPanel();
+        renderEditorialModalList();
+        showToast('সম্পাদকীয়/সংবাদটি মুছে ফেলা হয়েছে!');
+    }
+
+    function deleteCurrentEditorial() {
+        const list = getFilteredEditorials();
+        if (!list.length) {
+            showToast('মুছে ফেলার মতো কোনো সম্পাদকীয় নেই।');
+            return;
+        }
+        const safeIdx = ((currentEditorialIndex % list.length) + list.length) % list.length;
+        deleteEditorialItem(list[safeIdx]);
+    }
+
+    function resetEditorialsToDefault() {
+        editorials = [...SEED_EDITORIALS];
+        currentEditorialIndex = 0;
+        saveCachedEditorials(editorials);
+        renderEditorialPanel();
+        renderEditorialModalList();
+        showToast('ডিফল্ট সম্পাদকীয় তালিকা রিসেট হয়েছে!');
     }
 
     async function syncEditorials(forceManual = false) {
@@ -1108,21 +1161,37 @@
             const seen = new Set();
 
             for (const item of merged) {
-                const key = `${item.lang}|${(item.title || '').trim()}`;
-                if (!seen.has(key) && item.title && item.text) {
+                const cleanTitle = (item.title || '').trim();
+                const cleanText = (item.text || '').trim();
+                if (!cleanTitle || !cleanText) continue;
+
+                const key = `${item.lang}|${cleanTitle}`;
+                if (!seen.has(key)) {
                     seen.add(key);
-                    unique.push(item);
+                    unique.push({
+                        ...item,
+                        title: cleanTitle,
+                        text: cleanText
+                    });
                 }
             }
 
-            editorials = unique.slice(0, 35);
+            editorials = unique.slice(0, 50);
+            activeEditorialFilter = 'ALL';
             currentEditorialIndex = 0;
+
+            ['ALL', 'BN', 'EN'].forEach(k => {
+                const btn = document.getElementById(`ed-filter-${k.toLowerCase()}`);
+                if (btn) btn.classList.toggle('active', k === 'ALL');
+            });
+
             saveCachedEditorials(editorials);
             renderEditorialPanel();
             renderEditorialModalList();
 
-            if (forceManual) showToast(`${collected.length}টি লাইভ সম্পাদকীয় আপডেট হয়েছে!`);
-            if (statusEl && forceManual) statusEl.textContent = `${collected.length}টি লাইভ সম্পাদকীয় আপডেট হয়েছে!`;
+            const addedMsg = `${collected.length}টি লাইভ সম্পাদকীয় আপডেট হয়েছে!`;
+            if (forceManual) showToast(addedMsg);
+            if (statusEl && forceManual) statusEl.textContent = addedMsg;
         } else {
             if (forceManual) showToast('লাইভ ফিড পাওয়া যায়নি; আগের তালিকা সক্রিয় আছে।');
             if (statusEl && forceManual) statusEl.textContent = "লাইভ ফিড পাওয়া যায়নি; আগের তালিকা সক্রিয় আছে।";
@@ -1143,7 +1212,14 @@
         const readerCountEl = document.getElementById('editorial-reader-count');
 
         if (!list.length) {
-            if (headlineEl) headlineEl.textContent = 'কোনো সম্পাদকীয় পাওয়া যায়নি';
+            if (badgeEl) {
+                badgeEl.textContent = 'খালি';
+                badgeEl.className = 'ed-source-badge bn';
+            }
+            if (metaEl) metaEl.textContent = '০/০ • কোনো সম্পাদকীয় নেই';
+            if (headlineEl) headlineEl.textContent = 'সব সম্পাদকীয় মুছে ফেলা হয়েছে — "🔄 লাইভ" বা "📋 সব তালিকা > ডিফল্ট রিসেট" চাপুন';
+            if (readerBodyEl) readerBodyEl.textContent = '';
+            if (readerCountEl) readerCountEl.textContent = '';
             return;
         }
 
@@ -1263,7 +1339,7 @@
         const list = getFilteredEditorials();
 
         if (!list.length) {
-            box.innerHTML = '<p>এই ফিল্টারে কোনো সম্পাদকীয় নেই।</p>';
+            box.innerHTML = '<p>এই ফিল্টারে কোনো সম্পাদকীয় নেই। নিচে "🔄 লাইভ আপডেট আনুন" বা "♻️ ডিফল্ট রিসেট" চাপুন।</p>';
             return;
         }
 
@@ -1320,9 +1396,16 @@
             practiceBtn.textContent = 'অ্যাড ও টাইপ';
             practiceBtn.addEventListener('click', () => addEditorialItemToCustom(item, true));
 
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'ed-btn del-btn';
+            delBtn.textContent = '🗑️ ডিলিট';
+            delBtn.addEventListener('click', () => deleteEditorialItem(item));
+
             actionsDiv.appendChild(focusBtn);
             actionsDiv.appendChild(addBtn);
             actionsDiv.appendChild(practiceBtn);
+            actionsDiv.appendChild(delBtn);
 
             card.appendChild(infoDiv);
             card.appendChild(actionsDiv);
